@@ -54,7 +54,7 @@ tests/                   Playwright: navegação, player, resiliência, acessibi
 
 - **CSP por `<meta>`**, gerada pelo Astro com hashes SHA-256 dos scripts e estilos inline. Sem `unsafe-inline` e sem `unsafe-eval`. Só `youtube-nocookie.com` pode ser incorporado. Origens permitidas: `default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'none'`.
 - **Player**: o iframe só é criado depois do clique e é destruído ao fechar. Usa permissões mínimas (`autoplay; encrypted-media; picture-in-picture; fullscreen`) e `sandbox` sem `allow-top-navigation` e sem `allow-forms`. Os IDs de vídeo são validados no build e no script.
-- **Links externos** de contato e vídeos para `wa.me`, `instagram.com`, `linkedin.com` e `youtube.com`, sempre com `rel="noopener noreferrer"`.
+- **Links externos** de contato e vídeos para `wa.me`, `instagram.com`, `linkedin.com` e `youtube.com`, sempre com `rel="noopener noreferrer"`. As páginas do Pad Cut AI também apontam para `github.com` (perfil e motor aberto) e `tiktok.com` (cortes publicados), só como link.
 - **Verificador de artefato** (`scripts/verificar-artefato.mjs`): reprova o build se o `dist/` tiver arquivo fora da lista de publicação, link interno quebrado, página sem CSP, `unsafe-*`, handler inline, `javascript:`, iframe estático, destino externo não previsto, caminho local de usuário ou padrão de segredo.
 - **CI**: permissões mínimas por job, `npm audit --audit-level=high` bloqueante, nenhum segredo, sem `pull_request_target`. Pull requests nunca publicam.
 
@@ -77,4 +77,6 @@ A política de referência é aplicada por `<meta name="referrer">`, que funcion
 
 Os textos em `projetos.json → en` usam títulos públicos do YouTube, as imagens das peças e as funções já registradas no portfólio. Peças publicadas como teste aparecem como estudos; não implicam encomenda comercial. O currículo resumido em `pages/en/index.astro` reflete o perfil LinkedIn verificado em 18/10/2026. Atualize-o quando a experiência mudar.
 
-O inglês é apresentado como conversacional. A entrada inglesa não usa os números comerciais ainda sem confirmação da versão portuguesa.
+O inglês é apresentado como avançado (C1). A entrada inglesa não usa os números comerciais ainda sem confirmação da versão portuguesa.
+
+`/pad-cut-ai/` e `/en/pad-cut-ai/` são o estudo de caso do Pad Cut AI, para vagas de desenvolvimento e ferramentas de IA. O texto das duas línguas fica em `components/PadCutAI.astro` e as imagens em `src/assets/padcut/`. Os cortes do TikTok entram só como capa, números e link externo, sem embed. Os números são os públicos do TikTok em 28/11/2026, conferidos pelo responsável: ao atualizar, troque o número e a data juntos. A entrada inglesa tem a seção e o item de menu “Software”; a portuguesa tem um card em “Sobre”.

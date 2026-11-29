@@ -1,0 +1,416 @@
+---
+// Estudo de caso do Pad Cut AI, nas duas línguas (/pad-cut-ai/ e /en/pad-cut-ai/).
+// Todos os números e afirmações desta página foram conferidos pelo responsável em
+// 28/11/2026. Não acrescentar número, resultado ou adjetivo sem nova confirmação.
+// Os cortes do TikTok entram só como capa + números + link: nenhum embed externo.
+import { Image, Picture } from 'astro:assets';
+import Icone from './Icone.astro';
+import { contato } from '../config/site';
+import { urlYouTube } from '../lib/url';
+
+import icone from '../assets/padcut/padcut-icon.png';
+import diagrama from '../assets/padcut/padcut-core-timeline.svg';
+import capaIngresso from '../assets/padcut/clip-04-ingresso-cacau-park.jpg';
+import capaBarco from '../assets/padcut/clip-08-nao-tem-barco.jpg';
+import capaPicapes from '../assets/padcut/clip-10-duas-picapes.jpg';
+import capaDisney from '../assets/padcut/clip-01-disney-12-vezes.jpg';
+import capaBanco from '../assets/padcut/clip-06-bilhao-no-banco.jpg';
+import capaVendeu from '../assets/padcut/clip-07-nunca-vendeu.jpg';
+
+interface Props { idioma?: 'pt' | 'en'; }
+const { idioma = 'pt' } = Astro.props;
+const en = idioma === 'en';
+
+const GITHUB = 'https://github.com/padilhaDEVELO';
+const MOTOR = `${GITHUB}/padcut-core`;
+const ENTREVISTA = urlYouTube('d_0J2LR7DU8');
+const CANAL = 'https://www.tiktok.com/@cortesalfredo01/video/';
+const ID_TIKTOK = /^\d{19}$/;
+
+// Títulos como aparecem na tela (em português nas duas versões).
+const clipes = [
+  { id: '7710356522370452757', capa: capaIngresso, titulo: 'Quanto vai custar o ingresso do Cacau Park?', segundos: 36, views: ['428K', '428 mil'] },
+  { id: '7710361905746955540', capa: capaBarco, titulo: 'Bilionário da Cacau Show não tem barco', segundos: 24, views: ['39.3K', '39,3 mil'] },
+  { id: '7710360137956953365', capa: capaPicapes, titulo: 'Fechou o terreno pedindo 2 picapes de brinde', segundos: 30, views: ['21.2K', '21,2 mil'] },
+  { id: '7710358117724294420', capa: capaDisney, titulo: 'O dono da Cacau Show pagou a Disney em 12 vezes', segundos: 29, views: ['15.3K', '15,3 mil'] },
+  { id: '7710360877593005333', capa: capaBanco, titulo: 'Por que ele não deixa um bilhão no banco', segundos: 22, views: ['10.9K', '10,9 mil'] },
+  { id: '7710360525376408853', capa: capaVendeu, titulo: 'Por que ele nunca vendeu a Cacau Show?', segundos: 21, views: ['9.9K', '9,9 mil'] },
+].map((c) => {
+  if (!ID_TIKTOK.test(c.id)) throw new Error(`ID de vídeo do TikTok inválido: ${c.id}`);
+  return { ...c, href: `${CANAL}${c.id}`, views: c.views[en ? 0 : 1] };
+});
+
+const pilha = ['Python', 'FFmpeg', 'faster-whisper', 'OpenCV (YuNet)', 'pywebview', 'PyInstaller', 'JavaScript'];
+
+const t = en
+  ? {
+      sobrancelha: 'Software I built',
+      plataformas: 'Desktop app · macOS and Windows',
+      h1: 'I built the tool my clips are cut with.',
+      lead: 'Pad Cut AI is a desktop app for macOS and Windows that turns a long video into ready-to-post vertical clips: transcription, frame-accurate cuts, face-aware reframing, captions, cover and post copy. I designed it, built it and use it in production.',
+      linkMotor: 'Editing engine on GitHub', linkPerfil: 'GitHub profile',
+      producao: 'In production', rotuloNumeros: 'Public TikTok counts on 28 Nov 2026',
+      numeros: [
+        { valor: '572K', unidade: 'views in total', texto: '54 clips published on the clips channel @cortesalfredo01 since September 2026.' },
+        { valor: '540K', unidade: 'views in the first 8 days', texto: 'One batch of 10 clips cut from a 96-minute interview, published 20 to 25 Nov 2026.' },
+        { valor: '428K', unidade: 'views on the top clip', texto: '23K likes. 36 seconds long.' },
+      ],
+      cortes: 'Clips from the batch', views: 'views', verTikTok: 'Watch on TikTok',
+      nota: 'Rendered with Pad Cut AI’s engine: cuts on word boundaries, close-up reframing, one-word captions, on-screen headline, cover and audio at −14 LUFS. For this batch the moments were selected by an AI agent working from my editorial rules and reviewed frame by frame; the app’s built-in automatic pick was not used.',
+      fonteAntes: 'Source: ', fonteLink: 'an interview published by Alfredo Soares on YouTube', fonteDepois: '. I run the clips channel.',
+      como: 'How it works',
+      etapas: [
+        { nome: 'Ingest', texto: 'YouTube, Google Drive or a local file.' },
+        { nome: 'Transcribe', texto: 'Whisper on device, or a cloud provider.' },
+        { nome: 'Select', texto: 'An LLM picks segments that stand on their own.' },
+        { nome: 'Plan the cut', texto: 'Retakes and repeated phrases removed, pauses tightened, every cut snapped to a frame.' },
+        { nome: 'Reframe', texto: 'Face detection for a vertical close-up.' },
+        { nome: 'Package', texto: 'Captions, cover and post copy.' },
+        { nome: 'Render', texto: 'One FFmpeg pass, audio at −14 LUFS.' },
+      ],
+      etapaRotulo: 'Step',
+      dentro: 'Under the hood', pilhaRotulo: 'Stack', engenhariaRotulo: 'Engineering',
+      fatos: [
+        '380+ automated tests.',
+        'CI on Ubuntu and Windows (GitHub Actions).',
+        'Packages for macOS (Apple Silicon) and Windows (x64).',
+        'Auto-update over GitHub Releases with SHA-256 verified downloads.',
+        'Ed25519-signed license tokens.',
+        'Three LLM providers (Anthropic Claude, Google Gemini, Groq) behind one interface with JSON-validated output.',
+      ],
+      motorRotulo: 'Open source',
+      motorAntes: 'The editing engine is open source: ', motorDepois: '. Word-level transcript in, frame-accurate cut plan and one FFmpeg command out. 26 tests, CI on Python 3.10 to 3.12.',
+      diagramaAlt: 'Timeline diagram of the edit plan: a source track with four kept speech segments, cut pauses and one retake removed, and the shorter output track.',
+      diagramaRolagem: 'Edit plan diagram. Scroll sideways to see the whole timeline.',
+      diagramaDica: 'Scroll sideways to see the whole timeline',
+      legenda: 'Edit plan from a real run: 19.8 s in, 12.9 s out.',
+      agentes: 'I develop with AI coding agents (Claude Code, Codex). Product decisions, editing rules, tests and validation on real footage are mine.',
+      mais: 'More software',
+      outros: [
+        { nome: 'PadCut for Premiere Pro', texto: 'An Adobe CEP extension (JavaScript, ExtendScript, Python) that transcribes the active sequence, suggests clips, creates the cut sequences and exports through Media Encoder.' },
+        { nome: 'Prompt-to-video pipeline in Remotion', texto: 'TypeScript, React and an SQLite job queue with retries and resume.' },
+        { nome: 'This website', texto: 'Astro and TypeScript, Playwright and axe-core tests in 5 browser profiles, Lighthouse mobile 98/100/100/100.' },
+      ],
+      fechoTitulo: 'Open to remote roles with international teams.',
+      fechoTexto: 'Based in Belém, Brazil (UTC−3). Advanced English (C1).',
+    }
+  : {
+      sobrancelha: 'Software que eu construí',
+      plataformas: 'App desktop · macOS e Windows',
+      h1: 'Construí a ferramenta que corta os meus vídeos.',
+      lead: 'O Pad Cut AI é um app desktop para macOS e Windows que transforma um vídeo longo em cortes verticais prontos para postar: transcrição, cortes no quadro exato, enquadramento no rosto, legenda, capa e texto do post. Eu projetei, construí e uso em produção.',
+      linkMotor: 'Motor de edição no GitHub', linkPerfil: 'Perfil no GitHub',
+      producao: 'Em produção', rotuloNumeros: 'Números públicos do TikTok em 28/11/2026',
+      numeros: [
+        { valor: '572 mil', unidade: 'visualizações no total', texto: '54 cortes publicados no canal de cortes @cortesalfredo01 desde setembro de 2026.' },
+        { valor: '540 mil', unidade: 'visualizações nos primeiros 8 dias', texto: 'Um lote de 10 cortes tirados de uma entrevista de 96 minutos, publicados de 20 a 25/11/2026.' },
+        { valor: '428 mil', unidade: 'visualizações no corte mais visto', texto: '23 mil curtidas. 36 segundos de duração.' },
+      ],
+      cortes: 'Cortes do lote', views: 'visualizações', verTikTok: 'Ver no TikTok',
+      nota: 'Renderizados com o motor do Pad Cut AI: corte na borda das palavras, close no rosto, legenda de uma palavra, manchete na tela, capa e áudio em −14 LUFS. Neste lote os trechos foram escolhidos por um agente de IA seguindo as minhas regras editoriais e revisados quadro a quadro; a escolha automática do app não foi usada.',
+      fonteAntes: 'Fonte: ', fonteLink: 'entrevista publicada por Alfredo Soares no YouTube', fonteDepois: '. O canal de cortes é meu.',
+      como: 'Como funciona',
+      etapas: [
+        { nome: 'Importar', texto: 'YouTube, Google Drive ou um arquivo local.' },
+        { nome: 'Transcrever', texto: 'Whisper no próprio computador ou um provedor em nuvem.' },
+        { nome: 'Selecionar', texto: 'Um LLM escolhe trechos que se sustentam sozinhos.' },
+        { nome: 'Planejar o corte', texto: 'Regravações e frases repetidas removidas, pausas encurtadas, cada corte encaixado num quadro.' },
+        { nome: 'Enquadrar', texto: 'Detecção de rosto para um close vertical.' },
+        { nome: 'Empacotar', texto: 'Legenda, capa e texto do post.' },
+        { nome: 'Renderizar', texto: 'Uma única passada do FFmpeg, áudio em −14 LUFS.' },
+      ],
+      etapaRotulo: 'Etapa',
+      dentro: 'Por dentro', pilhaRotulo: 'Tecnologias', engenhariaRotulo: 'Engenharia',
+      fatos: [
+        '380+ testes automatizados.',
+        'CI no Ubuntu e no Windows (GitHub Actions).',
+        'Pacotes para macOS (Apple Silicon) e Windows (x64).',
+        'Atualização automática pelo GitHub Releases, com downloads verificados por SHA-256.',
+        'Tokens de licença assinados com Ed25519.',
+        'Três provedores de LLM (Anthropic Claude, Google Gemini, Groq) atrás de uma única interface, com saída validada em JSON.',
+      ],
+      motorRotulo: 'Código aberto',
+      motorAntes: 'O motor de edição é código aberto: ', motorDepois: '. Entra a transcrição palavra por palavra, saem um plano de corte no quadro exato e um comando do FFmpeg. 26 testes, CI no Python 3.10 a 3.12.',
+      diagramaAlt: 'Diagrama em linha do tempo do plano de corte: a faixa de origem com quatro trechos de fala mantidos, pausas cortadas e uma regravação removida, e a faixa de saída, mais curta.',
+      diagramaRolagem: 'Diagrama do plano de corte. Role para o lado para ver a linha do tempo inteira.',
+      diagramaDica: 'Role para o lado para ver a linha do tempo inteira',
+      legenda: 'Plano de corte de uma execução real: entram 19,8 s, saem 12,9 s.',
+      agentes: 'Desenvolvo com agentes de código (Claude Code, Codex). As decisões de produto, as regras de edição, os testes e a validação em material real são meus.',
+      mais: 'Mais software',
+      outros: [
+        { nome: 'PadCut para Premiere Pro', texto: 'Extensão Adobe CEP (JavaScript, ExtendScript, Python) que transcreve a sequência ativa, sugere cortes, cria as sequências de corte e exporta pelo Media Encoder.' },
+        { nome: 'Pipeline de prompt para vídeo em Remotion', texto: 'TypeScript, React e uma fila de tarefas em SQLite com novas tentativas e retomada.' },
+        { nome: 'Este site', texto: 'Astro e TypeScript, testes com Playwright e axe-core em 5 perfis de navegador, Lighthouse mobile 98/100/100/100.' },
+      ],
+      fechoTitulo: 'Aberto a vagas remotas em times internacionais.',
+      fechoTexto: 'Belém, Brasil (UTC−3). Inglês avançado (C1).',
+    };
+
+// Os títulos dos cortes ficam em português também na página inglesa.
+const langCorte = en ? 'pt-BR' : undefined;
+---
+<article class="padcut">
+  <header class="container topo">
+    <div class="produto">
+      <span class="icone-app"><Image src={icone} alt="" width={130} height={130} densities={[1, 2]} loading="eager" /></span>
+      <p class="produto-texto"><strong>Pad Cut AI</strong><span>{t.plataformas}</span></p>
+    </div>
+    <div class="topo-texto">
+      <p class="sobrancelha">{t.sobrancelha}</p>
+      <h1>{t.h1}</h1>
+      <p class="lead">{t.lead}</p>
+      <ul class="acoes" role="list">
+        <li><a class="btn btn-claro" href={MOTOR} target="_blank" rel="noopener noreferrer">{t.linkMotor} <Icone nome="externo" /></a></li>
+        <li><a class="btn btn-contorno" href={GITHUB} target="_blank" rel="noopener noreferrer">{t.linkPerfil} <Icone nome="externo" /></a></li>
+        <li><a class="btn btn-contorno" href={contato.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Icone nome="externo" /></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section id="in-production" class="bloco" aria-labelledby="in-production-titulo">
+    <div class="container">
+      <h2 id="in-production-titulo">{t.producao}</h2>
+      <p class="rotulo">{t.rotuloNumeros}</p>
+      <ul class="numeros" role="list">
+        {t.numeros.map((n) => (
+          <li>
+            <p class="numero"><strong>{n.valor}</strong> <span>{n.unidade}</span></p>
+            <p class="numero-texto">{n.texto}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="rotulo cortes-rotulo">{t.cortes}</h3>
+      <ul class="cortes" role="list">
+        {clipes.map((c) => (
+          <li class="corte">
+            <div class="corte-capa">
+              <Picture src={c.capa} alt="" formats={['avif', 'webp']} width={540} height={960} widths={[180, 270, 360, 540]} sizes="(max-width: 699px) 46vw, (max-width: 1099px) 30vw, 180px" loading="lazy" decoding="async" />
+            </div>
+            <h4 lang={langCorte}>{c.titulo}</h4>
+            <p class="corte-dados"><span>{c.segundos} s</span><span>{c.views} {t.views}</span></p>
+            <a class="corte-link" href={c.href} target="_blank" rel="noopener noreferrer">{t.verTikTok}<span class="sr-only" lang={langCorte}>: {c.titulo}</span> <Icone nome="externo" /></a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="nota">
+        <p>{t.nota}</p>
+        <p>{t.fonteAntes}<a class="link-texto" href={ENTREVISTA} target="_blank" rel="noopener noreferrer">{t.fonteLink}</a>{t.fonteDepois}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="bloco" aria-labelledby="how-it-works-titulo">
+    <div class="container">
+      <h2 id="how-it-works-titulo">{t.como}</h2>
+      <ol class="etapas" role="list">
+        {t.etapas.map((e, i) => (
+          <li class="etapa">
+            <span class="etapa-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3><span class="sr-only">{t.etapaRotulo} {i + 1}: </span>{e.nome}</h3>
+            <p>{e.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="under-the-hood" class="bloco" aria-labelledby="under-the-hood-titulo">
+    <div class="container">
+      <h2 id="under-the-hood-titulo">{t.dentro}</h2>
+      <div class="dentro">
+        <div>
+          <h3 class="rotulo">{t.pilhaRotulo}</h3>
+          <ul class="pilha" role="list">{pilha.map((p) => <li>{p}</li>)}</ul>
+        </div>
+        <div>
+          <h3 class="rotulo">{t.engenhariaRotulo}</h3>
+          <ul class="fatos" role="list">{t.fatos.map((f) => <li>{f}</li>)}</ul>
+        </div>
+      </div>
+
+      <div class="motor">
+        <h3 class="rotulo">{t.motorRotulo}</h3>
+        <p class="motor-texto">{t.motorAntes}<a class="link-texto" href={MOTOR} target="_blank" rel="noopener noreferrer">padcut-core</a>{t.motorDepois}</p>
+        <figure class="diagrama">
+          <div class="diagrama-rolagem" tabindex="0" role="group" aria-label={t.diagramaRolagem}>
+            <Image src={diagrama} alt={t.diagramaAlt} loading="lazy" decoding="async" />
+          </div>
+          <figcaption><span>{t.legenda}</span> <span class="diagrama-dica">{t.diagramaDica} <Icone nome="seta-dir" /></span></figcaption>
+        </figure>
+      </div>
+
+      <p class="agentes">{t.agentes}</p>
+    </div>
+  </section>
+
+  <section id="more-software" class="bloco" aria-labelledby="more-software-titulo">
+    <div class="container">
+      <h2 id="more-software-titulo">{t.mais}</h2>
+      <ul class="outros" role="list">
+        {t.outros.map((o) => <li><h3>{o.nome}</h3><p>{o.texto}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="open-to-work" class="bloco fecho" aria-labelledby="open-to-work-titulo">
+    <div class="container fecho-grade">
+      <h2 id="open-to-work-titulo">{t.fechoTitulo}</h2>
+      <div>
+        <p class="fecho-texto">{t.fechoTexto}</p>
+        <ul class="acoes" role="list">
+          <li><a class="btn btn-claro" href={MOTOR} target="_blank" rel="noopener noreferrer">{t.linkMotor} <Icone nome="externo" /></a></li>
+          <li><a class="btn btn-contorno" href={GITHUB} target="_blank" rel="noopener noreferrer">{t.linkPerfil} <Icone nome="externo" /></a></li>
+          <li><a class="btn btn-contorno" href={contato.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Icone nome="externo" /></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</article>
+
+<style>
+  /* ── Tipografia da página ── */
+  h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.04em; line-height: 1.06; hyphens: manual; }
+  h1 { font-size: clamp(1.8rem, 0.9rem + 5vw, 3.75rem); max-width: 16ch; }
+  h2 { font-size: clamp(1.65rem, 1.1rem + 2.8vw, 2.9rem); }
+  h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.3; }
+  .sobrancelha { color: var(--from); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.14em; font-weight: 600; margin-bottom: var(--s-4); }
+  .rotulo { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+  .link-texto {
+    /* Link dentro de frase: o padding vertical de um elemento em linha aumenta a área
+       de toque para 44 px ou mais sem mudar a altura da linha nem impedir a quebra do texto. */
+    padding-block: 14px;
+    color: var(--text); font-weight: 600; text-underline-offset: 4px;
+  }
+
+  /* ── Topo ── */
+  .topo { display: grid; gap: var(--s-6); padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 6vw, 5rem); }
+  .produto { display: flex; align-items: center; gap: var(--s-4); }
+  .icone-app {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 64px; height: 64px; border-radius: 18px;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .icone-app :global(img) { width: 62.5%; height: auto; }
+  .produto-texto { display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
+  .produto-texto strong { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
+  .produto-texto span { color: var(--muted); font-size: var(--fs-sm); }
+  .lead { color: var(--muted); font-size: var(--fs-lg); max-width: 640px; margin-top: var(--s-5); }
+  .acoes { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+  .acoes .btn { text-align: center; }
+  .acoes :global(svg) { width: 14px; height: 14px; }
+
+  /* ── Blocos ── */
+  .bloco { padding-block: clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--border); }
+  .bloco h2 { margin-bottom: var(--s-3); }
+
+  /* ── Em produção ── */
+  .numeros { display: grid; margin-top: var(--s-6); }
+  .numeros li { padding-block: var(--s-5); border-top: 2px solid var(--border); }
+  .numero strong { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 1.9rem + 3vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; }
+  .numero span { display: block; margin-top: var(--s-3); color: var(--from); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4; }
+  .numero-texto { color: var(--muted); margin-top: var(--s-2); max-width: 36ch; }
+
+  .cortes-rotulo { margin-top: var(--s-6); }
+  .cortes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-3); margin-top: var(--s-4); }
+  .corte { position: relative; display: flex; flex-direction: column; min-width: 0; }
+  .corte-capa {
+    aspect-ratio: 9 / 16; overflow: hidden; background: #000;
+    border: 1px solid var(--border); border-radius: var(--r-md);
+    transition: border-color var(--t-med), transform var(--t-med) var(--ease-out);
+  }
+  .corte-capa :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .corte h4 { font-size: 0.95rem; font-weight: 700; line-height: 1.3; margin-top: var(--s-3); text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
+  .corte-dados { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); margin-top: 6px; color: var(--muted); font-size: var(--fs-sm); }
+  .corte-link {
+    display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+    min-height: 44px; margin-top: auto; padding-top: 2px;
+    font-size: var(--fs-sm); font-weight: 600; text-underline-offset: 4px;
+  }
+  .corte-link :global(svg) { width: 14px; height: 14px; flex-shrink: 0; }
+  /* O card inteiro abre o vídeo; o nome acessível continua sendo o do link. */
+  .corte-link::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-md); }
+  .corte:focus-within .corte-capa { border-color: var(--neon-soft); }
+  @media (hover: hover) {
+    .corte:hover .corte-capa { border-color: var(--neon-soft); transform: translateY(-4px); }
+  }
+
+  .nota { max-width: 820px; margin-top: var(--s-7); padding-left: var(--s-4); border-left: 2px solid var(--border); color: var(--muted); font-size: 0.92rem; }
+  .nota p + p { margin-top: var(--s-3); }
+
+  /* ── Como funciona ── */
+  .etapas { display: grid; margin-top: var(--s-5); }
+  .etapa { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--s-4); padding-block: var(--s-4); border-top: 1px solid var(--border); }
+  .etapa-num {
+    grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1.15;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--from);
+  }
+  .etapa p { grid-column: 2; color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+
+  /* ── Por dentro ── */
+  .dentro { display: grid; gap: var(--s-6); margin-top: var(--s-5); }
+  .dentro .rotulo, .motor .rotulo { margin-bottom: var(--s-3); }
+  .pilha { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .pilha li { padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--r-pill); background: var(--surface); font-size: var(--fs-sm); font-weight: 500; }
+  .fatos li { position: relative; padding: 10px 0 10px 26px; border-bottom: 1px solid var(--border); }
+  .fatos li:first-child { padding-top: 0; }
+  .fatos li::before { content: ''; position: absolute; left: 2px; top: calc(10px + 0.75em); width: 12px; height: 2px; border-radius: 2px; background: var(--grad); }
+  .fatos li:first-child::before { top: 0.75em; }
+  .motor { margin-top: var(--s-7); }
+  .motor-texto { max-width: 760px; }
+  .diagrama { margin-top: var(--s-5); }
+  .diagrama-rolagem { overflow-x: auto; overscroll-behavior-x: contain; border-radius: 10px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .diagrama-rolagem:focus-visible { outline-offset: 4px; }
+  /* O diagrama tem texto pequeno: abaixo de 1152 px ele rola em vez de encolher. */
+  .diagrama-rolagem :global(img) { width: 100%; min-width: 1152px; max-width: none; height: auto; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-5); margin-top: var(--s-3); color: var(--muted); font-size: var(--fs-sm); }
+  .diagrama-dica { display: inline-flex; align-items: center; gap: 6px; }
+  .diagrama-dica :global(svg) { width: 14px; height: 14px; flex-shrink: 0; }
+  .agentes { max-width: 760px; margin-top: var(--s-7); padding-left: var(--s-4); border-left: 2px solid var(--from); }
+
+  /* ── Mais software ── */
+  .outros { display: grid; gap: var(--s-5); margin-top: var(--s-5); }
+  .outros li { padding-top: var(--s-5); border-top: 2px solid var(--border); }
+  .outros p { color: var(--muted); margin-top: var(--s-2); }
+
+  /* ── Fecho ── */
+  .fecho { background: rgba(27, 31, 42, 0.4); }
+  .fecho-grade { display: grid; gap: var(--s-5); }
+  .fecho h2 { margin-bottom: 0; max-width: 20ch; font-size: clamp(1.6rem, 1.15rem + 2vw, 2.4rem); }
+  .fecho-texto { color: var(--muted); font-size: var(--fs-lg); }
+  .fecho .acoes { margin-top: var(--s-5); }
+
+  /* ── Telas maiores ── */
+  @media (max-width: 520px) {
+    .acoes li { flex: 1 1 100%; }
+    .acoes .btn { width: 100%; padding-inline: var(--s-4); }
+  }
+  @media (min-width: 700px) {
+    .cortes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); }
+    .etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-7); }
+    .outros { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+  }
+  @media (min-width: 800px) {
+    .numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+    .dentro { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--s-8); }
+    .fecho-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-8); align-items: center; }
+  }
+  @media (min-width: 900px) {
+    .topo { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s-8); }
+    .produto { order: 2; flex-direction: column; text-align: center; gap: var(--s-5); padding-inline: var(--s-6); }
+    .icone-app { width: 208px; height: 208px; border-radius: 52px; box-shadow: 0 30px 80px -24px rgba(255, 121, 0, 0.35); }
+    .produto-texto strong { font-size: 1.5rem; }
+  }
+  @media (min-width: 1100px) {
+    .cortes { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-4); }
+  }
+  @media (min-width: 1200px) {
+    .etapas { grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: var(--s-4); }
+    .etapa { display: block; padding-block: var(--s-4) 0; border-top: 2px solid var(--border); }
+    .etapa-num { display: block; margin-bottom: var(--s-3); }
+    .etapa h3 { font-size: 1rem; }
+    .etapa p { font-size: var(--fs-sm); margin-top: var(--s-2); }
+    .diagrama-dica { display: none; }
+  }
+</style>

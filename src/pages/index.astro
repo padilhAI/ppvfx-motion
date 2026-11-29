@@ -25,6 +25,7 @@ import davinci from '../assets/ferramentas/davinciresolve.svg';
 import photoshop from '../assets/ferramentas/adobephotoshop.svg';
 import illustrator from '../assets/ferramentas/adobeillustrator.svg';
 import blender from '../assets/ferramentas/blender.svg';
+import padcutIcone from '../assets/padcut/padcut-icon.png';
 
 const projetos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
 const verticais = projetos.filter((p) => p.data.formato === 'vertical');
@@ -202,6 +203,15 @@ const rodadas = (n: number) => `${n} rodada${n > 1 ? 's' : ''} de ajuste`;
         <ul role="list" class="ferramentas-lista">
           {ferramentas.map((f) => <li><Image src={f.src} alt={f.alt} width={24} height={24} loading="lazy" decoding="async" /></li>)}
         </ul>
+      </div>
+
+      <div id="software" class="software rv">
+        <h3 class="rotulo">Software que eu construí</h3>
+        <a class="software-card" href={url('pad-cut-ai/')}>
+          <span class="software-icone"><Image src={padcutIcone} alt="" width={35} height={35} densities={[1, 2]} loading="lazy" decoding="async" /></span>
+          <span class="software-texto"><strong>Pad Cut AI</strong><span>App desktop para macOS e Windows que transforma um vídeo longo em cortes verticais prontos para postar.</span></span>
+          <span class="software-ver">Ver o projeto <Icone nome="seta-dir" /></span>
+        </a>
       </div>
     </div>
   </section>
@@ -397,6 +407,24 @@ const rodadas = (n: number) => `${n} rodada${n > 1 ? 's' : ''} de ajuste`;
     box-shadow: 0 0 12px rgba(168, 85, 247, 0.22);
   }
 
+  .software { margin-top: var(--s-7); }
+  .software-card {
+    display: flex; align-items: center; gap: var(--s-4); max-width: 720px;
+    padding: var(--s-4) var(--s-5); text-decoration: none;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md);
+    transition: border-color var(--t-fast), box-shadow var(--t-med);
+  }
+  .software-icone { display: grid; place-items: center; flex-shrink: 0; width: 56px; height: 56px; border-radius: 16px; background: var(--bg); border: 1px solid var(--border); }
+  .software-icone :global(img) { width: 35px; height: 35px; }
+  .software-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .software-texto strong { font-size: var(--fs-lg); font-weight: 700; }
+  .software-texto span { color: var(--muted); font-size: 0.92rem; }
+  .software-ver { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; white-space: nowrap; font-size: var(--fs-sm); font-weight: 600; }
+  .software-ver :global(svg) { width: 14px; height: 14px; flex-shrink: 0; }
+  @media (hover: hover) {
+    .software-card:hover { border-color: var(--neon-soft); box-shadow: 0 0 32px rgba(168, 85, 247, 0.12); }
+  }
+
   /* ── Preços ── */
   .precos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
   .preco {
@@ -451,6 +479,10 @@ const rodadas = (n: number) => `${n} rodada${n > 1 ? 's' : ''} de ajuste`;
     .etapas { grid-template-columns: 1fr; }
     .numeros { gap: var(--s-6); }
     .hero-acoes .btn { flex: 1 1 auto; }
+    .software-card { flex-wrap: wrap; align-items: flex-start; }
+    .software-texto { flex: 1 1 0; }
+    /* Segunda linha do card, alinhada ao texto (ícone de 56 px + espaço). */
+    .software-ver { flex-basis: calc(100% - 56px - var(--s-4)); margin-left: calc(56px + var(--s-4)); }
     .hero { min-height: auto; padding-top: var(--s-7); }
   }
 </style>
