@@ -1,8 +1,11 @@
 ---
-// Seção "Vídeos feitos com IA": três vitrines com a marca de cada cliente ao fundo.
+// Seção "Vídeos feitos com IA": quatro vitrines com a marca de cada cliente ao fundo.
 // Clientes e pessoas citados aqui foram confirmados pelo responsável em 26/10/2026.
+// Aftermovie do Treinamento de Growth: incluído em 29/11/2026, com a confirmação do responsável; o trecho vem do
+// reel público de 23/11/2026 (instagram.com/reel/DgFtKpYh3ec).
 import { Image } from 'astro:assets';
 import VideoIA from './VideoIA.astro';
+import Icone from './Icone.astro';
 
 import simboloFebracis from '../assets/ia/febracis-simbolo.webp';
 import logoFebracis from '../assets/ia/febracis-logo.webp';
@@ -13,6 +16,9 @@ import capaBelem from '../assets/ia/capa-febracis-cis-belem.jpg';
 import capaVitoria from '../assets/ia/capa-febracis-cis-vitoria.jpg';
 import capaRoi from '../assets/ia/capa-roi-makers-fernando-miranda.jpg';
 import capaPitch from '../assets/ia/capa-pitch-ia-aplicada-aos-negocios.jpg';
+import capaGrowth from '../assets/ia/capa-aftermovie-treinamento-growth.jpg';
+
+const reelGrowth = 'https://www.instagram.com/reel/DgFtKpYh3ec/';
 
 interface Props { idioma?: 'pt' | 'en'; }
 const { idioma = 'pt' } = Astro.props;
@@ -20,6 +26,10 @@ const en = idioma === 'en';
 
 const t = en
   ? {
+      growthSelo: 'Premiere operated by AI', growthTitulo: 'Growth Training aftermovie',
+      growthTexto: 'Vertical aftermovie of Grupo FRZ’s Growth Training with Filipe Frazão. An AI agent operated my Premiere Pro: it picked the moments from the transcripts, built the timeline on the beat of the track and placed captions, overlays, sound effects and color. The track was AI-generated too. I directed it and reviewed every pass in the timeline.',
+      growth: 'Grupo FRZ · Growth Training aftermovie', growthLink: 'Watch the full reel on Instagram',
+      tecnicaGrowth: ['9:16 reel', 'Premiere Pro operated by AI', 'Editing & motion'],
       febracisSelo: 'Made for Febracis',
       febracisTitulo: 'Método CIS', febracisSub: 'Global edition',
       febracisTexto: 'Instagram stories promoting the Método CIS editions in Belém and Vitória, led by Paulo Vieira. Each stage photo gains depth and a setting built for its city.',
@@ -35,6 +45,10 @@ const t = en
       tecnicaH: ['16:9', '3D parallax with AI', 'Motion design'],
     }
   : {
+      growthSelo: 'Premiere operado por IA', growthTitulo: 'Aftermovie do Treinamento de Growth',
+      growthTexto: 'Aftermovie vertical do Treinamento de Growth, do Grupo FRZ, com Filipe Frazão. Um agente de IA operou o meu Premiere Pro: escolheu os trechos pelas transcrições, montou a timeline no ritmo da trilha e aplicou legendas, sobreposições, efeitos sonoros e cor. A trilha também foi gerada por IA. Eu dirigi e revisei cada versão na timeline.',
+      growth: 'Grupo FRZ · aftermovie do Treinamento de Growth', growthLink: 'Ver o reel completo no Instagram',
+      tecnicaGrowth: ['Reels 9:16', 'Premiere Pro operado por IA', 'Edição e motion'],
       febracisSelo: 'Feito para a Febracis',
       febracisTitulo: 'Método CIS', febracisSub: 'Modalidade Global',
       febracisTexto: 'Stories de divulgação das edições do Método CIS em Belém e Vitória, com Paulo Vieira. A foto do palco ganha profundidade e um cenário feito para cada cidade.',
@@ -51,6 +65,18 @@ const t = en
     };
 ---
 <div class="vitrines">
+  <!-- GROWTH: aftermovie montado no Premiere por um agente de IA -->
+  <article class="vitrine growth rv" aria-labelledby="ia-growth">
+    <div class="texto">
+      <p class="selo">{t.growthSelo}</p>
+      <h3 id="ia-growth">{t.growthTitulo}</h3>
+      <p>{t.growthTexto}</p>
+      <p class="mais"><a href={reelGrowth} target="_blank" rel="noopener noreferrer">{t.growthLink} <Icone nome="externo" /></a></p>
+      <ul class="chips" role="list">{t.tecnicaGrowth.map((c) => <li>{c}</li>)}</ul>
+    </div>
+    <div class="solo"><VideoIA arquivo="aftermovie-treinamento-growth.mp4" capa={capaGrowth} titulo={t.growth} formato="vertical" idioma={idioma} /></div>
+  </article>
+
   <!-- FEBRACIS: símbolo dourado ao fundo -->
   <article class="vitrine febracis rv" aria-labelledby="ia-febracis">
     <Image src={simboloFebracis} alt="" class="fundo-simbolo" widths={[480, 732]} sizes="(max-width: 800px) 90vw, 560px" loading="lazy" decoding="async" />
@@ -130,6 +156,24 @@ const t = en
   }
   .logo-cliente { display: block; height: auto; margin-bottom: var(--s-5); }
 
+  /* ── Growth (aftermovie) ── */
+  .growth {
+    --laranja: #ff7a45;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    background:
+      radial-gradient(90% 80% at 0% 100%, rgba(241, 87, 34, 0.24), transparent 62%),
+      radial-gradient(60% 60% at 100% 0%, rgba(241, 87, 34, 0.08), transparent 60%),
+      #0c0c0e;
+    border-color: rgba(241, 87, 34, 0.38);
+  }
+  .growth .texto { order: 2; }
+  .growth .solo { order: 1; width: 100%; max-width: 300px; justify-self: center; }
+  .growth .selo { color: var(--laranja); }
+  .growth .chips li { border-color: rgba(241, 87, 34, 0.3); }
+  .texto .mais { margin-bottom: 0; }
+  .texto .mais a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text); text-decoration: underline; text-underline-offset: 5px; }
+  .texto .mais :global(svg) { width: 14px; height: 14px; flex-shrink: 0; }
+
   /* ── Febracis ── */
   .febracis {
     --ouro: #d9a93b;
@@ -195,6 +239,7 @@ const t = en
   /* ── Responsivo ── */
   @media (max-width: 900px) {
     .vitrine { grid-template-columns: 1fr; }
+    .growth .texto, .growth .solo { order: 0; }
     .dupla, .palco { justify-self: center; }
     .dupla li:nth-child(2) { transform: none; }
     .pitch .texto { grid-template-columns: 1fr; }
