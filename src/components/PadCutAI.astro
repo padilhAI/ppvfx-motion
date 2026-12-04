@@ -2,6 +2,7 @@
 // Estudo de caso do Pad Cut AI, nas duas línguas (/pad-cut-ai/ e /en/pad-cut-ai/).
 // Todos os números e afirmações desta página foram conferidos pelo responsável em
 // 28/11/2026; números e cortes atualizados em 01/12/2026 a pedido dele, pelo TikTok Studio.
+// 04/12/2026: testes do app (380+ para 500+) e do motor (26 para 27), conferidos rodando as suítes.
 // Não acrescentar número, resultado ou adjetivo sem nova confirmação.
 // Os cortes do TikTok entram só como capa + números + link: nenhum embed externo.
 import { Image, Picture } from 'astro:assets';
@@ -73,7 +74,7 @@ const t = en
       etapaRotulo: 'Step',
       dentro: 'Under the hood', pilhaRotulo: 'Stack', engenhariaRotulo: 'Engineering',
       fatos: [
-        '380+ automated tests.',
+        '500+ automated tests.',
         'CI on Ubuntu and Windows (GitHub Actions).',
         'Packages for macOS (Apple Silicon) and Windows (x64).',
         'Auto-update over GitHub Releases with SHA-256 verified downloads.',
@@ -81,7 +82,7 @@ const t = en
         'Three LLM providers (Anthropic Claude, Google Gemini, Groq) behind one interface with JSON-validated output.',
       ],
       motorRotulo: 'Public source code',
-      motorAntes: 'The source code of the editing engine is public: ', motorDepois: '. Word-level transcript in, frame-accurate cut plan and one FFmpeg command out. 26 tests, CI on Python 3.10 to 3.12.',
+      motorAntes: 'The source code of the editing engine is public: ', motorDepois: '. Word-level transcript in, frame-accurate cut plan and one FFmpeg command out. 27 tests, CI on Python 3.10 to 3.12.',
       diagramaAlt: 'Timeline diagram of the edit plan: a source track with four kept speech segments, cut pauses and one retake removed, and the shorter output track.',
       diagramaRolagem: 'Edit plan diagram. Scroll sideways to see the whole timeline.',
       diagramaDica: 'Scroll sideways to see the whole timeline',
@@ -124,7 +125,7 @@ const t = en
       etapaRotulo: 'Etapa',
       dentro: 'Por dentro', pilhaRotulo: 'Tecnologias', engenhariaRotulo: 'Engenharia',
       fatos: [
-        '380+ testes automatizados.',
+        '500+ testes automatizados.',
         'CI no Ubuntu e no Windows (GitHub Actions).',
         'Pacotes para macOS (Apple Silicon) e Windows (x64).',
         'Atualização automática pelo GitHub Releases, com downloads verificados por SHA-256.',
@@ -132,7 +133,7 @@ const t = en
         'Três provedores de LLM (Anthropic Claude, Google Gemini, Groq) atrás de uma única interface, com saída validada em JSON.',
       ],
       motorRotulo: 'Código público',
-      motorAntes: 'O código do motor de edição é público: ', motorDepois: '. Entra a transcrição palavra por palavra, saem um plano de corte no quadro exato e um comando do FFmpeg. 26 testes, CI no Python 3.10 a 3.12.',
+      motorAntes: 'O código do motor de edição é público: ', motorDepois: '. Entra a transcrição palavra por palavra, saem um plano de corte no quadro exato e um comando do FFmpeg. 27 testes, CI no Python 3.10 a 3.12.',
       diagramaAlt: 'Diagrama em linha do tempo do plano de corte: a faixa de origem com quatro trechos de fala mantidos, pausas cortadas e uma regravação removida, e a faixa de saída, mais curta.',
       diagramaRolagem: 'Diagrama do plano de corte. Role para o lado para ver a linha do tempo inteira.',
       diagramaDica: 'Role para o lado para ver a linha do tempo inteira',
