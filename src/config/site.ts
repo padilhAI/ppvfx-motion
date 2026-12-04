@@ -8,6 +8,8 @@ export const contato = {
   cidade: 'Belém · PA',
   whatsapp: '5591991755068',
   linkedin: 'https://www.linkedin.com/in/paulopadilhai/',
+  // Só aparece na página de dev, a pedido do responsável (04/12/2026).
+  email: 'contato.pdlh@gmail.com',
   instagram: 'https://www.instagram.com/paulopadiilha',
 } as const;
 

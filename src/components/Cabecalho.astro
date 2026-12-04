@@ -2,8 +2,8 @@
 import Icone from './Icone.astro';
 import { navegacao, linkWhatsApp, mensagens } from '../config/site';
 import { url } from '../lib/url';
-interface Props { idioma?: 'pt' | 'en'; alternativo?: string; }
-const { idioma = 'pt', alternativo = 'en/' } = Astro.props;
+interface Props { idioma?: 'pt' | 'en'; alternativo?: string; mensagem?: string; }
+const { idioma = 'pt', alternativo = 'en/', mensagem } = Astro.props;
 const en = idioma === 'en';
 const itens = en ? [{ href: '#work', rotulo: 'Work' }, { href: '#ai', rotulo: 'AI videos' }, { href: '#expertise', rotulo: 'Expertise' }, { href: '#software', rotulo: 'Software' }, { href: '#about', rotulo: 'Experience' }] : navegacao;
 const destino = (hash: string) => url(en ? `en/${hash}` : hash);
@@ -27,7 +27,7 @@ const destino = (hash: string) => url(en ? `en/${hash}` : hash);
     </nav>
 
     <a class="idioma" href={url(alternativo)} lang={en ? 'pt-BR' : 'en'} hreflang={en ? 'pt-BR' : 'en'} aria-label={en ? 'Ver em português' : 'View in English'}>{en ? 'PT' : 'EN'}</a>
-    <a class="btn btn-claro whatsapp" href={linkWhatsApp(en ? 'Hi Paulo, I would like to discuss a remote video editing or motion design opportunity.' : mensagens.geral)} target="_blank" rel="noopener noreferrer">
+    <a class="btn btn-claro whatsapp" href={linkWhatsApp(mensagem ?? (en ? 'Hi Paulo, I would like to discuss a remote video editing or motion design opportunity.' : mensagens.geral))} target="_blank" rel="noopener noreferrer">
       <Icone nome="whatsapp" />
       <span><span class="so-largo">{en ? 'Contact via ' : 'Falar no '}</span>WhatsApp</span>
     </a>

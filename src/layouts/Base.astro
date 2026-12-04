@@ -21,11 +21,13 @@ interface Props {
   caminho?: string;
   indexar?: boolean;
   idioma?: 'pt' | 'en';
+  /** Mensagem do botão de WhatsApp do cabeçalho; sem ela, vale a padrão do idioma. */
+  mensagemWhatsApp?: string;
 }
-const { titulo, descricao, caminho, indexar = true, idioma = 'pt' } = Astro.props;
+const { titulo, descricao, caminho, indexar = true, idioma = 'pt', mensagemWhatsApp } = Astro.props;
 const en = idioma === 'en';
-const ptPath = en ? (caminho === 'en/' ? '/' : caminho?.replace(/^en\/work\//, 'projetos/').replace(/^en\/privacy\//, 'privacidade/').replace(/^en\/pad-cut-ai\//, 'pad-cut-ai/')) : caminho;
-const enPath = ptPath === '/' ? 'en/' : ptPath?.replace(/^projetos\//, 'en/work/').replace(/^privacidade\//, 'en/privacy/').replace(/^pad-cut-ai\//, 'en/pad-cut-ai/');
+const ptPath = en ? (caminho === 'en/' ? '/' : caminho?.replace(/^en\/work\//, 'projetos/').replace(/^en\/privacy\//, 'privacidade/').replace(/^en\/pad-cut-ai\//, 'pad-cut-ai/').replace(/^en\/dev\//, 'dev/')) : caminho;
+const enPath = ptPath === '/' ? 'en/' : ptPath?.replace(/^projetos\//, 'en/work/').replace(/^privacidade\//, 'en/privacy/').replace(/^pad-cut-ai\//, 'en/pad-cut-ai/').replace(/^dev\//, 'en/dev/');
 const alternativo = (en ? ptPath : enPath) ?? (en ? '/' : 'en/');
 const canonico = caminho !== undefined ? new URL(url(caminho), Astro.site).href : undefined;
 const imagemSocial = new URL(url(en ? 'og-en.png' : 'og.png'), Astro.site).href;
@@ -68,7 +70,7 @@ const imagemSocial = new URL(url(en ? 'og-en.png' : 'og.png'), Astro.site).href;
   <body>
     <a class="pular" href="#conteudo">{en ? "Skip to content" : "Pular para o conteúdo"}</a>
     <div class="fundo" aria-hidden="true"><span class="aurora a1"></span><span class="aurora a2"></span><span class="aurora a3"></span></div>
-    <Cabecalho idioma={idioma} alternativo={alternativo} />
+    <Cabecalho idioma={idioma} alternativo={alternativo} mensagem={mensagemWhatsApp} />
     <main id="conteudo" tabindex="-1">
       <slot />
     </main>

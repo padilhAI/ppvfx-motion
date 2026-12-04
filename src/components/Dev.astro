@@ -1,0 +1,321 @@
+---
+// Página de desenvolvedor, nas duas línguas (/dev/ e /en/dev/).
+// Números conferidos em 04/12/2026 (testes rodados e PRs contados); os do TikTok são os de
+// 01/12/2026, os mesmos da página do Pad Cut AI. Decisão do responsável em 04/12/2026: só entram
+// números do Pad Cut AI; o que foi feito para o empregador aparece descrito, sem número.
+// Não acrescentar número, resultado ou adjetivo sem nova confirmação do responsável.
+// Repositórios: só o perfil, o motor (padcut-core) e este site, que são públicos.
+// O que foi feito para o empregador aparece como "código privado", sem link.
+import Icone from './Icone.astro';
+import { contato } from '../config/site';
+import { url } from '../lib/url';
+
+interface Props { idioma?: 'pt' | 'en'; }
+const { idioma = 'pt' } = Astro.props;
+const en = idioma === 'en';
+
+const GITHUB = 'https://github.com/padilhaDEVELO';
+const MOTOR = `${GITHUB}/padcut-core`;
+const SITE = `${GITHUB}/ppvfx-motion`;
+const estudo = url(en ? 'en/pad-cut-ai/' : 'pad-cut-ai/');
+const portfolio = url(en ? 'en/' : '/');
+
+interface Projeto { nome: string; tipo: string; texto: string; pilha: string[]; interno?: { href: string; rotulo: string }; codigo?: string; }
+
+const t = en
+  ? {
+      sobrancelha: 'Developer',
+      h1: 'I automate video production with code and AI agents.',
+      lead: 'AI automation developer in Belém, Brazil. I build the tools that turn long recordings into finished short videos: a desktop app with 500+ automated tests, an editing agent that works unattended and the render engines behind them. Video editor and motion designer since 2018, so I know the work I automate.',
+      perfil: 'GitHub profile', estudo: 'Pad Cut AI case study', email: 'Email me',
+      numerosTitulo: 'In numbers', numerosRotulo: 'Checked on 4 Dec 2026. TikTok counts are public, from 1 Dec 2026.',
+      numeros: [
+        { valor: '500+', unidade: 'automated tests', texto: 'In Pad Cut AI, with CI on Ubuntu and Windows.' },
+        { valor: '22', unidade: 'pull requests', texto: 'In the Pad Cut AI repository.' },
+        { valor: '646K', unidade: 'views', texto: 'On the 61 clips published with Pad Cut AI on one channel.' },
+        { valor: '442K', unidade: 'views on the top clip', texto: 'One 36-second clip, with 24K likes.' },
+      ],
+      procuroTitulo: 'What I’m looking for',
+      procuroTexto: 'A remote role where video, automation and AI meet. I’m most useful to teams that build tools for editors and creators, or that want to automate their own content production.',
+      procuro: [
+        { termo: 'Roles', valor: 'AI automation, video tooling, creator tools, internal tools' },
+        { termo: 'Work setup', valor: 'Remote from Brazil (UTC−3), daily overlap with North America and Europe' },
+        { termo: 'Contract', valor: 'Independent contractor, full-time' },
+        { termo: 'Languages', valor: 'Portuguese · Advanced English (C1)' },
+      ],
+      projetosTitulo: 'Projects', verCodigo: 'View code on GitHub', privado: 'Private code',
+      projetos: [
+        { nome: 'Pad Cut AI', tipo: 'Desktop app · macOS and Windows', texto: 'Turns a long video into ready-to-post vertical clips: transcription, frame-accurate cuts, face-aware reframing, captions, cover and post copy. 500+ automated tests, auto-update, licensing and billing. I designed it, built it and use it in production.', pilha: ['Python', 'FFmpeg', 'faster-whisper', 'OpenCV', 'pywebview', 'PyInstaller'], interno: { href: estudo, rotulo: 'Read the case study' } },
+        { nome: 'padcut-core', tipo: 'Python package and CLI · public source code', texto: 'The editing engine of Pad Cut AI. Word-level transcript in, frame-accurate cut plan and one FFmpeg command out. No dependencies, 27 tests, CI on Python 3.10 to 3.12.', pilha: ['Python', 'FFmpeg', 'Ruff', 'GitHub Actions'], codigo: MOTOR },
+        { nome: 'Editing agent for talking-head video', tipo: 'AI agent and CLI · built for my employer', texto: 'Takes a long recording, finds the clips, removes stumbles and silence, applies the brand style and checks every frame before delivery. It runs with nobody at the keyboard and comes with a one-step installer.', pilha: ['Claude Code', 'Python', 'Node.js', 'Headless Chrome', 'FFmpeg', 'Deepgram', 'OpenCV'] },
+        { nome: 'Motion templates in Remotion', tipo: 'React components · built for my employer', texto: 'Animated Stories and covers rendered from code instead of keyframed by hand.', pilha: ['TypeScript', 'React', 'Remotion'] },
+        { nome: 'PadCut for Premiere Pro', tipo: 'Adobe CEP extension', texto: 'Transcribes the active sequence, suggests clips, creates the cut sequences and exports through Media Encoder.', pilha: ['JavaScript', 'ExtendScript', 'Python', 'MLX Whisper'] },
+        { nome: 'This website', tipo: 'Static site · Portuguese and English', texto: 'Playwright and axe-core tests in 5 browser profiles, a strict Content Security Policy and Lighthouse mobile 98/100/100/100.', pilha: ['Astro', 'TypeScript', 'Playwright', 'axe-core'], codigo: SITE },
+      ] as Projeto[],
+      comoTitulo: 'How I build',
+      como: [
+        { nome: 'Agents write code. I decide what gets built.', texto: 'I develop with AI coding agents (Claude Code, Codex). Product decisions, editing rules, tests and validation on real footage are mine.' },
+        { nome: 'Tests before trust.', texto: 'Pad Cut AI has 500+ automated tests and CI on Ubuntu and Windows. Its engine has 27 tests of its own, on three Python versions.' },
+        { nome: 'Check the picture, not only the code.', texto: 'A render can pass every test and still look wrong, so finished clips are checked frame by frame: each word on screen when it is spoken, nothing outside the safe area.' },
+        { nome: 'It has to run on someone else’s machine.', texto: 'Pad Cut AI ships as packages for macOS and Windows, with auto-update and SHA-256 verified downloads. The editing agent’s installer ends with a self-test that edits a short video end to end.' },
+      ],
+      experienciaTitulo: 'Experience',
+      experiencia: [
+        { datas: 'Jun 2025 – Present', empresa: 'Grupo FRZ (FEBRACIS Pará)', cargo: 'Video Editor & AI Automation Developer', texto: 'Built the editing agent, two branded edit styles rendered from code, a Remotion template system and the brand-library websites of the group and its products.' },
+        { datas: 'Apr 2026 – Present', empresa: 'PP VFX', cargo: 'Independent Software Developer', texto: 'Pad Cut AI, padcut-core, a Premiere Pro extension and a prompt-to-video pipeline in Remotion.' },
+        { datas: '2020 – 2025', empresa: 'Video editing and motion design', cargo: 'TV RBA / BAND · Front Saúde · Municipal Government of Ananindeua · Global Prime Solutions', texto: 'Broadcast, agency, public sector and corporate video, from filming to finishing.' },
+      ],
+      portfolio: 'Video and motion portfolio',
+      fechoTitulo: 'Open to remote roles with international teams.',
+      fechoTexto: 'Based in Belém, Brazil (UTC−3). Advanced English (C1).',
+    }
+  : {
+      sobrancelha: 'Desenvolvedor',
+      h1: 'Automatizo produção de vídeo com código e agentes de IA.',
+      lead: 'Desenvolvedor de automação com IA, em Belém do Pará. Construo as ferramentas que transformam gravações longas em vídeos curtos prontos: um app desktop com mais de 500 testes automatizados, um agente de edição que trabalha sozinho e os motores de renderização por trás deles. Edito vídeo e faço motion desde 2018, então conheço o trabalho que automatizo.',
+      perfil: 'Perfil no GitHub', estudo: 'Estudo de caso do Pad Cut AI', email: 'Enviar e-mail',
+      numerosTitulo: 'Em números', numerosRotulo: 'Conferido em 04/12/2026. Os números do TikTok são públicos, de 01/12/2026.',
+      numeros: [
+        { valor: '500+', unidade: 'testes automatizados', texto: 'No Pad Cut AI, com CI no Ubuntu e no Windows.' },
+        { valor: '22', unidade: 'pull requests', texto: 'No repositório do Pad Cut AI.' },
+        { valor: '646 mil', unidade: 'visualizações', texto: 'Nos 61 cortes publicados com o Pad Cut AI em um canal.' },
+        { valor: '442 mil', unidade: 'visualizações no corte mais visto', texto: 'Um corte de 36 segundos, com 24 mil curtidas.' },
+      ],
+      procuroTitulo: 'O que eu procuro',
+      procuroTexto: 'Uma vaga remota onde vídeo, automação e IA se encontram. Rendo mais em times que constroem ferramentas para editores e criadores, ou que querem automatizar a própria produção de conteúdo.',
+      procuro: [
+        { termo: 'Vagas', valor: 'Automação com IA, ferramentas de vídeo, ferramentas para criadores, ferramentas internas' },
+        { termo: 'Formato', valor: 'Remoto, do Brasil (UTC−3), com horário em comum com a América do Norte e a Europa' },
+        { termo: 'Contrato', valor: 'Prestador de serviço (PJ), tempo integral' },
+        { termo: 'Idiomas', valor: 'Português · Inglês avançado (C1)' },
+      ],
+      projetosTitulo: 'Projetos', verCodigo: 'Ver o código no GitHub', privado: 'Código privado',
+      projetos: [
+        { nome: 'Pad Cut AI', tipo: 'App desktop · macOS e Windows', texto: 'Transforma um vídeo longo em cortes verticais prontos para postar: transcrição, cortes no quadro exato, enquadramento no rosto, legenda, capa e texto do post. Mais de 500 testes automatizados, atualização automática, licença e cobrança. Eu projetei, construí e uso em produção.', pilha: ['Python', 'FFmpeg', 'faster-whisper', 'OpenCV', 'pywebview', 'PyInstaller'], interno: { href: estudo, rotulo: 'Ler o estudo de caso' } },
+        { nome: 'padcut-core', tipo: 'Pacote Python e CLI · código público', texto: 'O motor de edição do Pad Cut AI. Entra a transcrição palavra por palavra, saem um plano de corte no quadro exato e um comando do FFmpeg. Sem dependências, 27 testes, CI no Python 3.10 a 3.12.', pilha: ['Python', 'FFmpeg', 'Ruff', 'GitHub Actions'], codigo: MOTOR },
+        { nome: 'Agente de edição para vídeo de fala', tipo: 'Agente de IA e CLI · feito para a empresa onde trabalho', texto: 'Recebe uma gravação longa, acha os cortes, tira gaguejo e silêncio, aplica o estilo da marca e confere cada quadro antes de entregar. Roda sem ninguém no teclado e vai com instalador de um passo.', pilha: ['Claude Code', 'Python', 'Node.js', 'Chrome headless', 'FFmpeg', 'Deepgram', 'OpenCV'] },
+        { nome: 'Modelos de motion em Remotion', tipo: 'Componentes React · feito para a empresa onde trabalho', texto: 'Stories e capas animadas renderizados por código, em vez de animados à mão.', pilha: ['TypeScript', 'React', 'Remotion'] },
+        { nome: 'PadCut para Premiere Pro', tipo: 'Extensão Adobe CEP', texto: 'Transcreve a sequência ativa, sugere cortes, cria as sequências de corte e exporta pelo Media Encoder.', pilha: ['JavaScript', 'ExtendScript', 'Python', 'MLX Whisper'] },
+        { nome: 'Este site', tipo: 'Site estático · português e inglês', texto: 'Testes com Playwright e axe-core em 5 perfis de navegador, política de segurança de conteúdo restrita e Lighthouse mobile 98/100/100/100.', pilha: ['Astro', 'TypeScript', 'Playwright', 'axe-core'], codigo: SITE },
+      ] as Projeto[],
+      comoTitulo: 'Como eu construo',
+      como: [
+        { nome: 'Os agentes escrevem código. Eu decido o que é construído.', texto: 'Desenvolvo com agentes de código (Claude Code, Codex). As decisões de produto, as regras de edição, os testes e a validação em material real são meus.' },
+        { nome: 'Teste antes de confiar.', texto: 'O Pad Cut AI tem mais de 500 testes automatizados e CI no Ubuntu e no Windows. O motor dele tem 27 testes próprios, em três versões do Python.' },
+        { nome: 'Conferir a imagem, não só o código.', texto: 'Um render pode passar em todos os testes e ainda sair errado, então os cortes prontos são conferidos quadro a quadro: cada palavra na tela na hora em que é dita, nada fora da área segura.' },
+        { nome: 'Tem que rodar na máquina de outra pessoa.', texto: 'O Pad Cut AI sai em pacotes para macOS e Windows, com atualização automática e downloads verificados por SHA-256. O instalador do agente de edição termina com um autoteste que edita um vídeo curto de ponta a ponta.' },
+      ],
+      experienciaTitulo: 'Experiência',
+      experiencia: [
+        { datas: 'jun. 2025 – hoje', empresa: 'Grupo FRZ (FEBRACIS Pará)', cargo: 'Editor de Vídeo & Desenvolvedor de Automação com IA', texto: 'Construí o agente de edição, dois estilos de edição da marca renderizados por código, um sistema de modelos em Remotion e os sites de biblioteca de marca do grupo e dos produtos dele.' },
+        { datas: 'abr. 2026 – hoje', empresa: 'PP VFX', cargo: 'Desenvolvedor de Software Independente', texto: 'Pad Cut AI, padcut-core, uma extensão do Premiere Pro e um pipeline de texto para vídeo em Remotion.' },
+        { datas: '2020 – 2025', empresa: 'Edição de vídeo e motion design', cargo: 'TV RBA / BAND · Front Saúde · Prefeitura de Ananindeua · Global Prime Solutions', texto: 'Vídeo para TV, agência, setor público e empresas, da captação à finalização.' },
+      ],
+      portfolio: 'Portfólio de vídeo e motion',
+      fechoTitulo: 'Aberto a vagas remotas em times internacionais.',
+      fechoTexto: 'Belém, Brasil (UTC−3). Inglês avançado (C1).',
+    };
+---
+<article class="dev">
+  <header class="container topo">
+    <p class="sobrancelha">{t.sobrancelha}</p>
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    <ul class="acoes" role="list">
+      <li><a class="btn btn-claro" href={GITHUB} target="_blank" rel="noopener noreferrer"><Icone nome="github" /> {t.perfil}</a></li>
+      <li><a class="btn btn-contorno" href={contato.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Icone nome="externo" /></a></li>
+      <li><a class="btn btn-contorno" href={estudo}>{t.estudo} <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </header>
+
+  <section id="numbers" class="bloco" aria-labelledby="numbers-titulo">
+    <div class="container">
+      <h2 id="numbers-titulo">{t.numerosTitulo}</h2>
+      <p class="rotulo">{t.numerosRotulo}</p>
+      <ul class="numeros" role="list">
+        {t.numeros.map((n) => (
+          <li>
+            <p class="numero"><strong>{n.valor}</strong> <span>{n.unidade}</span></p>
+            <p class="numero-texto">{n.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="looking-for" class="bloco" aria-labelledby="looking-for-titulo">
+    <div class="container procuro">
+      <div>
+        <h2 id="looking-for-titulo">{t.procuroTitulo}</h2>
+        <p class="procuro-texto">{t.procuroTexto}</p>
+      </div>
+      <dl class="ficha">
+        {t.procuro.map((p) => <div><dt>{p.termo}</dt><dd>{p.valor}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section id="projects" class="bloco" aria-labelledby="projects-titulo">
+    <div class="container">
+      <h2 id="projects-titulo">{t.projetosTitulo}</h2>
+      <ul class="projetos" role="list">
+        {t.projetos.map((p) => (
+          <li class="projeto">
+            <h3>{p.nome}</h3>
+            <p class="projeto-tipo">{p.tipo}</p>
+            <p class="projeto-texto">{p.texto}</p>
+            <ul class="pilha" role="list">{p.pilha.map((i) => <li>{i}</li>)}</ul>
+            <p class="projeto-links">
+              {p.interno && <a class="projeto-link" href={p.interno.href}>{p.interno.rotulo}<span class="sr-only">: {p.nome}</span> <span aria-hidden="true">→</span></a>}
+              {p.codigo && <a class="projeto-link" href={p.codigo} target="_blank" rel="noopener noreferrer"><Icone nome="github" /> {t.verCodigo}<span class="sr-only">: {p.nome}</span></a>}
+              {!p.codigo && <span class="projeto-privado">{t.privado}</span>}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="how-i-build" class="bloco" aria-labelledby="how-i-build-titulo">
+    <div class="container">
+      <h2 id="how-i-build-titulo">{t.comoTitulo}</h2>
+      <ol class="como" role="list">
+        {t.como.map((c, i) => (
+          <li>
+            <span class="como-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{c.nome}</h3>
+            <p>{c.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="experience" class="bloco" aria-labelledby="experience-titulo">
+    <div class="container experiencia">
+      <div>
+        <h2 id="experience-titulo">{t.experienciaTitulo}</h2>
+        <a class="projeto-link" href={portfolio}>{t.portfolio} <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="linha-do-tempo" role="list">
+        {t.experiencia.map((e) => (
+          <li>
+            <p class="datas">{e.datas}</p>
+            <h3>{e.empresa}</h3>
+            <p class="cargo">{e.cargo}</p>
+            <p>{e.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="bloco fecho" aria-labelledby="contact-titulo">
+    <div class="container fecho-grade">
+      <h2 id="contact-titulo">{t.fechoTitulo}</h2>
+      <div>
+        <p class="fecho-texto">{t.fechoTexto}</p>
+        <p class="fecho-email"><a class="link-email" href={`mailto:${contato.email}`}>{contato.email}</a></p>
+        <ul class="acoes" role="list">
+          <li><a class="btn btn-claro" href={`mailto:${contato.email}`}>{t.email}</a></li>
+          <li><a class="btn btn-contorno" href={contato.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Icone nome="externo" /></a></li>
+          <li><a class="btn btn-contorno" href={GITHUB} target="_blank" rel="noopener noreferrer"><Icone nome="github" /> {t.perfil}</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</article>
+
+<style>
+  /* ── Tipografia da página (mesma escala do estudo de caso do Pad Cut AI) ── */
+  h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.04em; line-height: 1.06; hyphens: manual; }
+  h1 { font-size: clamp(1.8rem, 0.9rem + 5vw, 3.75rem); max-width: 18ch; }
+  h2 { font-size: clamp(1.65rem, 1.1rem + 2.8vw, 2.9rem); }
+  h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.3; hyphens: manual; }
+  .sobrancelha { color: var(--from); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.14em; font-weight: 600; margin-bottom: var(--s-4); }
+  .rotulo { font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.06em; color: var(--muted); line-height: 1.5; }
+
+  /* ── Topo ── */
+  .topo { padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 6vw, 5rem); }
+  .lead { color: var(--muted); font-size: var(--fs-lg); max-width: 700px; margin-top: var(--s-5); }
+  .acoes { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+  .acoes .btn { text-align: center; }
+  .acoes :global(svg) { width: 16px; height: 16px; }
+
+  /* ── Blocos ── */
+  .bloco { padding-block: clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--border); }
+  .bloco h2 { margin-bottom: var(--s-3); }
+
+  /* ── Em números ── */
+  .numeros { display: grid; margin-top: var(--s-6); }
+  .numeros li { padding-block: var(--s-5); border-top: 2px solid var(--border); }
+  .numero strong { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 1.8rem + 2.6vw, 3.4rem); line-height: 1; letter-spacing: -0.03em; }
+  .numero span { display: block; margin-top: var(--s-3); color: var(--from); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4; }
+  .numero-texto { color: var(--muted); margin-top: var(--s-2); max-width: 34ch; }
+
+  /* ── O que eu procuro ── */
+  .procuro { display: grid; gap: var(--s-6); }
+  .procuro-texto { color: var(--muted); font-size: var(--fs-lg); max-width: 46ch; margin-top: var(--s-4); }
+  .ficha div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-3); border-bottom: 1px solid var(--border); }
+  .ficha div:first-child { border-top: 1px solid var(--border); }
+  .ficha dt { color: var(--muted); font-size: var(--fs-sm); padding-top: 2px; }
+
+  /* ── Projetos ── */
+  .projetos { display: grid; gap: var(--s-6); margin-top: var(--s-6); }
+  .projeto { display: flex; flex-direction: column; min-width: 0; padding-top: var(--s-5); border-top: 2px solid var(--border); }
+  .projeto-tipo { color: var(--from); font-size: var(--fs-sm); font-weight: 600; margin-top: var(--s-1); }
+  .projeto-texto { color: var(--muted); margin-top: var(--s-3); }
+  .pilha { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
+  .pilha li { padding: 4px 12px; border: 1px solid var(--border); border-radius: var(--r-pill); background: var(--surface); font-size: var(--fs-sm); font-weight: 500; }
+  .projeto-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-5); margin-top: auto; padding-top: var(--s-3); }
+  .projeto-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: var(--fs-sm); font-weight: 600; text-underline-offset: 4px; }
+  .projeto-link :global(svg) { width: 18px; height: 18px; flex-shrink: 0; }
+  .projeto-privado { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: var(--fs-sm); }
+
+  /* ── Como eu construo ── */
+  .como { display: grid; margin-top: var(--s-5); }
+  .como li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--s-4); padding-block: var(--s-5); border-top: 1px solid var(--border); }
+  .como-num {
+    grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1.15;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--from);
+  }
+  .como p { grid-column: 2; color: var(--muted); margin-top: var(--s-2); max-width: 60ch; }
+
+  /* ── Experiência ── */
+  .experiencia { display: grid; gap: var(--s-5); }
+  .experiencia .projeto-link { margin-top: var(--s-2); }
+  .linha-do-tempo li { padding-block: var(--s-5); border-bottom: 1px solid var(--border); }
+  .linha-do-tempo li:first-child { padding-top: 0; }
+  .linha-do-tempo p { color: var(--muted); }
+  .linha-do-tempo .datas { color: var(--from); font-size: var(--fs-sm); font-weight: 600; margin-bottom: var(--s-2); }
+  .linha-do-tempo .cargo { color: var(--text); margin-block: 2px var(--s-2); }
+
+  /* ── Fecho ── */
+  .fecho { background: rgba(27, 31, 42, 0.4); }
+  .fecho-grade { display: grid; gap: var(--s-5); }
+  .fecho h2 { margin-bottom: 0; max-width: 20ch; font-size: clamp(1.6rem, 1.15rem + 2vw, 2.4rem); }
+  .fecho-texto { color: var(--muted); font-size: var(--fs-lg); }
+  .fecho-email { margin-top: var(--s-2); }
+  .link-email { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .fecho .acoes { margin-top: var(--s-4); }
+
+  /* ── Telas maiores ── */
+  @media (max-width: 520px) {
+    .acoes li { flex: 1 1 100%; }
+    .acoes .btn { width: 100%; padding-inline: var(--s-4); }
+    .ficha div { grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--s-3); }
+  }
+  @media (min-width: 700px) {
+    .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-6); }
+    .projetos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); }
+    .como { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-7); }
+  }
+  @media (min-width: 900px) {
+    .procuro, .experiencia { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--s-8); }
+    .fecho-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-8); align-items: center; }
+  }
+  @media (min-width: 1100px) {
+    .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .projetos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

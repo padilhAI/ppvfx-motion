@@ -72,8 +72,8 @@ test('SEO: títulos, descrição, canonical, imagem social, sitemap e robots', a
   const robots = await (await request.get('robots.txt')).text();
   expect(robots).toContain('Sitemap: https://padilhadevelo.github.io/ppvfx-motion/sitemap.xml');
   const sitemap = await (await request.get('sitemap.xml')).text();
-  // Início, privacidade e Pad Cut AI, mais uma página por projeto; tudo nas duas línguas.
-  expect(sitemap.match(/<loc>/g)?.length).toBe((PROJETOS.length + 3) * 2);
+  // Início, privacidade, Pad Cut AI e dev, mais uma página por projeto; tudo nas duas línguas.
+  expect(sitemap.match(/<loc>/g)?.length).toBe((PROJETOS.length + 4) * 2);
   expect(sitemap).not.toContain('404');
 
   await page.goto('nao-existe/');
