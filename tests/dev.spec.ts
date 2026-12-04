@@ -80,7 +80,11 @@ for (const p of PAGINAS) {
       // E-mail de contato só no fecho: o endereço escrito e o botão.
       expect(await main.locator('a[href^="mailto:"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual([EMAIL, EMAIL]);
       // Decisão de 04/12/2026: nenhum número de produção do empregador na página.
-      expect(await main.innerText()).not.toMatch(/17 min|70\+|20\+|32[- ]minut|32 minutos/);
+      // A exceção, pedida no mesmo dia, é o teste do agente de edição (32 minutos, 3 reels, cerca de 17 minutos),
+      // que mede a ferramenta e aparece uma vez, no cartão dela.
+      expect(await main.innerText()).not.toMatch(/70\+|20\+|71 v[ií]deos|90 (posts|publica)/);
+      await expect(projetos.filter({ hasText: /17 min/ })).toHaveCount(1);
+      expect((await main.innerText()).match(/17 min/g)).toHaveLength(1);
       const texto = await main.innerText();
       expect(texto).toContain(p.ingles);
       expect(texto).not.toMatch(/conversational|conversacional/i);
