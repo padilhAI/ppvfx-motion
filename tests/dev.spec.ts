@@ -3,8 +3,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { LARGURAS, rolarTudo, vigiarErros } from './apoio';
 
 // Página de desenvolvedor: /dev/ (português) e /en/dev/ (inglês).
-const ORIGEM = 'https://padilhadevelo.github.io/ppvfx-motion/';
-const GITHUB = 'https://github.com/padilhaDEVELO';
+const ORIGEM = 'https://padilhai.github.io/ppvfx-motion/';
+const GITHUB = 'https://github.com/padilhAI';
 const MOTOR = `${GITHUB}/padcut-core`;
 const SITE = `${GITHUB}/ppvfx-motion`;
 const LINKEDIN = 'https://www.linkedin.com/in/paulopadilhai/';

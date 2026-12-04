@@ -8,8 +8,8 @@ test('idiomas: todas as rotas têm troca recíproca, canonical e hreflang', asyn
   for (const route of routes) {
     await page.goto(route);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://padilhadevelo.github.io/ppvfx-motion/${route}`);
-    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', `https://padilhadevelo.github.io/ppvfx-motion/${route}`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://padilhai.github.io/ppvfx-motion/${route}`);
+    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', `https://padilhai.github.io/ppvfx-motion/${route}`);
     await page.getByRole('link', {name:'Ver em português'}).click();
     await expect(page.locator('html')).toHaveAttribute('lang','pt-BR');
     await page.getByRole('link', {name:'View in English'}).click();

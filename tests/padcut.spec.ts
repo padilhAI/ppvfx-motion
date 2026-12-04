@@ -3,8 +3,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { LARGURAS, rolarTudo, vigiarErros } from './apoio';
 
 // Estudo de caso do Pad Cut AI: /pad-cut-ai/ (português) e /en/pad-cut-ai/ (inglês).
-const ORIGEM = 'https://padilhadevelo.github.io/ppvfx-motion/';
-const GITHUB = 'https://github.com/padilhaDEVELO';
+const ORIGEM = 'https://padilhai.github.io/ppvfx-motion/';
+const GITHUB = 'https://github.com/padilhAI';
 const MOTOR = `${GITHUB}/padcut-core`;
 const LINKEDIN = 'https://www.linkedin.com/in/paulopadilhai/';
 const ENTREVISTA = 'https://www.youtube.com/watch?v=d_0J2LR7DU8';

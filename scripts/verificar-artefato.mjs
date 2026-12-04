@@ -66,7 +66,7 @@ const resolver = (ref, deArquivo) => {
 };
 
 // github.com: links das páginas do Pad Cut AI e de dev (perfil, motor aberto e este site). www.tiktok.com: cortes publicados.
-const HOSTS_EXTERNOS = new Set(['www.linkedin.com', 'wa.me', 'www.instagram.com', 'www.youtube.com', 'padilhadevelo.github.io', 'docs.github.com', 'policies.google.com', 'www.whatsapp.com', 'github.com', 'www.tiktok.com']);
+const HOSTS_EXTERNOS = new Set(['www.linkedin.com', 'wa.me', 'www.instagram.com', 'www.youtube.com', 'padilhai.github.io', 'docs.github.com', 'policies.google.com', 'www.whatsapp.com', 'github.com', 'www.tiktok.com']);
 
 for (const pagina of arquivos.filter((a) => a.endsWith('.html'))) {
   const html = await readFile(join(RAIZ, pagina), 'utf8');

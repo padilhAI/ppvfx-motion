@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 
 // Endereço público atual (GitHub Pages, site de projeto). Mudar os dois juntos
 // se o domínio ou o nome do repositório mudarem.
-export const SITE = 'https://padilhadevelo.github.io';
+export const SITE = 'https://padilhai.github.io';
 export const BASE = '/ppvfx-motion';
 
 export default defineConfig({

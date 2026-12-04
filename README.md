@@ -1,6 +1,6 @@
 # Portfólio PP VFX — site
 
-Site estático do portfólio de Paulo Padilha (motion design e edição de vídeo), feito com Astro 7. É publicado no GitHub Pages em https://padilhadevelo.github.io/ppvfx-motion/.
+Site estático do portfólio de Paulo Padilha (motion design e edição de vídeo), feito com Astro 7. É publicado no GitHub Pages em https://padilhai.github.io/ppvfx-motion/.
 
 Não tem backend, formulário, login nem banco de dados. Isso reduz a superfície de ataque, mas **não é garantia de segurança total**: veja “Limitações” abaixo.
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://padilhadevelo.github.io/ppvfx-motion/sitemap.xml
+Sitemap: https://padilhai.github.io/ppvfx-motion/sitemap.xml

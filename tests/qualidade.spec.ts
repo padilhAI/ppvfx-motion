@@ -57,20 +57,20 @@ test('CSP bloqueia de fato script externo não previsto', async ({ page }) => {
 test('SEO: títulos, descrição, canonical, imagem social, sitemap e robots', async ({ page, request }) => {
   await page.goto('./');
   await expect(page).toHaveTitle('Paulo Padilha — Motion Design & Edição de Vídeo');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://padilhadevelo.github.io/ppvfx-motion/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://padilhai.github.io/ppvfx-motion/');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{50,}/);
   const og = await page.locator('meta[property="og:image"]').getAttribute('content');
-  expect(og).toBe('https://padilhadevelo.github.io/ppvfx-motion/og.png');
+  expect(og).toBe('https://padilhai.github.io/ppvfx-motion/og.png');
   expect((await request.get('og.png')).headers()['content-type']).toContain('image/png');
 
   for (const p of PROJETOS) {
     await page.goto(`projetos/${p.slug}/`);
     await expect(page).toHaveTitle(`${p.titulo} — Paulo Padilha`);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://padilhadevelo.github.io/ppvfx-motion/projetos/${p.slug}/`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://padilhai.github.io/ppvfx-motion/projetos/${p.slug}/`);
   }
 
   const robots = await (await request.get('robots.txt')).text();
-  expect(robots).toContain('Sitemap: https://padilhadevelo.github.io/ppvfx-motion/sitemap.xml');
+  expect(robots).toContain('Sitemap: https://padilhai.github.io/ppvfx-motion/sitemap.xml');
   const sitemap = await (await request.get('sitemap.xml')).text();
   // Início, privacidade, Pad Cut AI e dev, mais uma página por projeto; tudo nas duas línguas.
   expect(sitemap.match(/<loc>/g)?.length).toBe((PROJETOS.length + 4) * 2);
