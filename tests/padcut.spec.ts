@@ -48,7 +48,11 @@ for (const p of PAGINAS) {
       await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', `${ORIGEM}en/pad-cut-ai/`);
       await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveAttribute('href', `${ORIGEM}pad-cut-ai/`);
       await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', `${ORIGEM}pad-cut-ai/`);
-      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${ORIGEM}${p.lang === 'en' ? 'og-en.png' : 'og.png'}`);
+      // Imagem social própria da página (scripts/gerar-og.mjs), 1200×630, servida como PNG.
+      const og = p.lang === 'en' ? 'og-pad-cut-ai-en.png' : 'og-pad-cut-ai.png';
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${ORIGEM}${og}`);
+      await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /^Pad Cut AI, /);
+      expect((await page.request.get(og)).headers()['content-type']).toContain('image/png');
       const csp = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content');
       expect(csp).toContain("default-src 'self'");
       expect(csp).not.toMatch(/unsafe-eval|unsafe-inline/);

@@ -19,6 +19,7 @@ const PAGINAS = [
     secoes: ['In numbers', 'What I’m looking for', 'Projects', 'How I build', 'Experience', 'Open to remote roles with international teams.'],
     numeros: ['500+', '22', '646K', '442K'], verCodigo: 'View code on GitHub', privado: 'Private code',
     estudo: 'Read the case study', rotaEstudo: /\/ppvfx-motion\/en\/pad-cut-ai\/$/, ingles: 'Advanced English (C1)', whatsapp: 'developer page',
+    og: 'og-dev-en.png', ogAlt: 'Paulo Padilha, AI automation developer',
   },
   {
     rota: 'dev/', lang: 'pt-BR', trocar: 'View in English', voltar: 'Ver em português',
@@ -26,6 +27,7 @@ const PAGINAS = [
     secoes: ['Em números', 'O que eu procuro', 'Projetos', 'Como eu construo', 'Experiência', 'Aberto a vagas remotas em times internacionais.'],
     numeros: ['500+', '22', '646 mil', '442 mil'], verCodigo: 'Ver o código no GitHub', privado: 'Código privado',
     estudo: 'Ler o estudo de caso', rotaEstudo: /\/ppvfx-motion\/pad-cut-ai\/$/, ingles: 'Inglês avançado (C1)', whatsapp: 'página de dev',
+    og: 'og-dev.png', ogAlt: 'Paulo Padilha, desenvolvedor de automação com IA',
   },
 ];
 
@@ -48,6 +50,10 @@ for (const p of PAGINAS) {
       await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', `${ORIGEM}en/dev/`);
       await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveAttribute('href', `${ORIGEM}dev/`);
       await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', `${ORIGEM}dev/`);
+      // Imagem social própria da página (scripts/gerar-og.mjs), 1200×630, servida como PNG.
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', ORIGEM + p.og);
+      await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', p.ogAlt);
+      expect((await page.request.get(p.og)).headers()['content-type']).toContain('image/png');
       const csp = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content');
       expect(csp).toContain("default-src 'self'");
       expect(csp).not.toMatch(/unsafe-eval|unsafe-inline/);

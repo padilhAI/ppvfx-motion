@@ -17,7 +17,7 @@ Requer Node 22.12 ou mais recente (a versão fixada para o CI está em `.nvmrc`:
 | `npm run test:local` | Testes Playwright nos 5 perfis, com os navegadores em `IA/.cache/ms-playwright`. |
 | `npm test` | Os mesmos testes, usando os navegadores do local padrão (é o que roda no CI). |
 | `npm run imagens` | Gera de novo as capas (`src/assets/capas`) a partir de `src/assets/originais`. |
-| `npm run og` | Gera de novo as imagens sociais `public/og.png` e `public/og-en.png` (1200×630). |
+| `npm run og` | Gera de novo as imagens sociais (1200×630): `public/og.png` e `public/og-en.png`, do site todo, e as próprias das páginas de dev e do Pad Cut AI (`og-dev*.png`, `og-pad-cut-ai*.png`). |
 
 Na primeira vez em outra máquina, instale os navegadores de teste dentro da pasta IA:
 `PLAYWRIGHT_BROWSERS_PATH=../../../.cache/ms-playwright npx playwright install chromium firefox webkit`.
