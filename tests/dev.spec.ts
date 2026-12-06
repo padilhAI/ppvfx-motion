@@ -91,6 +91,10 @@ for (const p of PAGINAS) {
       expect(await main.innerText()).not.toMatch(/70\+|20\+|71 v[ií]deos|90 (posts|publica)/);
       await expect(projetos.filter({ hasText: /17 min/ })).toHaveCount(1);
       expect((await main.innerText()).match(/17 min/g)).toHaveLength(1);
+      // Segunda exceção, de 06/12/2026: o antes e depois do trabalho (mais de 1 hora à mão, 20 a 30 minutos
+      // com o agente, cerca de 40 com a revisão), uma vez, no mesmo cartão.
+      await expect(projetos.filter({ hasText: /about 40|cerca de 40 minutos/ })).toHaveCount(1);
+      expect((await main.innerText()).match(/about 40|cerca de 40 minutos/g)).toHaveLength(1);
       const texto = await main.innerText();
       expect(texto).toContain(p.ingles);
       expect(texto).not.toMatch(/conversational|conversacional/i);
