@@ -2,6 +2,7 @@
 // Estudo de caso do Pad Cut AI, nas duas línguas (/pad-cut-ai/ e /en/pad-cut-ai/).
 // Todos os números e afirmações desta página foram conferidos pelo responsável em
 // 28/11/2026; números e cortes atualizados em 01/12/2026 a pedido dele, pelo TikTok Studio.
+// 10/12/2026: números do canal e views dos cortes atualizados a pedido dele (TikTok Studio, 23/09 a 09/12).
 // 04/12/2026: testes do app (380+ para 500+) e do motor (26 para 27), conferidos rodando as suítes.
 // Não acrescentar número, resultado ou adjetivo sem nova confirmação.
 // Os cortes do TikTok entram só como capa + números + link: nenhum embed externo.
@@ -32,12 +33,12 @@ const ID_TIKTOK = /^\d{19}$/;
 // Os seis cortes mais vistos tirados da entrevista (lotes 1 e 2), em ordem de views.
 // Títulos como aparecem na tela (em português nas duas versões).
 const clipes = [
-  { id: '7710356522370452757', capa: capaIngresso, titulo: 'Quanto vai custar o ingresso do Cacau Park?', segundos: 36, views: ['442K', '442 mil'] },
-  { id: '7710361905746955540', capa: capaBarco, titulo: 'Bilionário da Cacau Show não tem barco', segundos: 24, views: ['44.4K', '44,4 mil'] },
-  { id: '7710360137956953365', capa: capaPicapes, titulo: 'Fechou o terreno pedindo 2 picapes de brinde', segundos: 30, views: ['22.4K', '22,4 mil'] },
-  { id: '7710358117724294420', capa: capaDisney, titulo: 'O dono da Cacau Show pagou a Disney em 12 vezes', segundos: 29, views: ['16.8K', '16,8 mil'] },
-  { id: '7712682725810998548', capa: capaMultidao, titulo: '30 mil pessoas por dia no Cacau Park', segundos: 21, views: ['15.5K', '15,5 mil'] },
-  { id: '7712685868481252629', capa: capaFogo, titulo: 'A fábrica pegou fogo e o dinheiro voltou pra conta', segundos: 38, views: ['14.7K', '14,7 mil'] },
+  { id: '7710356522370452757', capa: capaIngresso, titulo: 'Quanto vai custar o ingresso do Cacau Park?', segundos: 36, views: ['472K', '472 mil'] },
+  { id: '7710361905746955540', capa: capaBarco, titulo: 'Bilionário da Cacau Show não tem barco', segundos: 24, views: ['51.9K', '51,9 mil'] },
+  { id: '7710360137956953365', capa: capaPicapes, titulo: 'Fechou o terreno pedindo 2 picapes de brinde', segundos: 30, views: ['24.8K', '24,8 mil'] },
+  { id: '7712685868481252629', capa: capaFogo, titulo: 'A fábrica pegou fogo e o dinheiro voltou pra conta', segundos: 38, views: ['22.7K', '22,7 mil'] },
+  { id: '7712682725810998548', capa: capaMultidao, titulo: '30 mil pessoas por dia no Cacau Park', segundos: 21, views: ['20.1K', '20,1 mil'] },
+  { id: '7710358117724294420', capa: capaDisney, titulo: 'O dono da Cacau Show pagou a Disney em 12 vezes', segundos: 29, views: ['18.1K', '18,1 mil'] },
 ].map((c) => {
   if (!ID_TIKTOK.test(c.id)) throw new Error(`ID de vídeo do TikTok inválido: ${c.id}`);
   return { ...c, href: `${CANAL}${c.id}`, views: c.views[en ? 0 : 1] };
@@ -52,11 +53,11 @@ const t = en
       h1: 'I built the tool my clips are cut with.',
       lead: 'Pad Cut AI is a desktop app for macOS and Windows that turns a long video into ready-to-post vertical clips: transcription, frame-accurate cuts, face-aware reframing, captions, cover and post copy. I designed it, built it and use it in production.',
       linkMotor: 'Editing engine on GitHub', linkPerfil: 'GitHub profile',
-      producao: 'In production', rotuloNumeros: 'Public TikTok counts on 1 Dec 2026',
+      producao: 'In production', rotuloNumeros: 'TikTok Studio counts on 9 Dec 2026',
       numeros: [
-        { valor: '646K', unidade: 'views in total', texto: '61 clips published on the clips channel @cortesalfredo01 since September 2026.' },
+        { valor: '849K', unidade: 'views in total', texto: '83 clips published on the clips channel @cortesalfredo01 since September 2026.' },
         { valor: '540K', unidade: 'views in the first 8 days', texto: 'One batch of 10 clips cut from a 96-minute interview, published 20 to 25 Nov 2026.' },
-        { valor: '442K', unidade: 'views on the top clip', texto: '24K likes. 36 seconds long.' },
+        { valor: '472K', unidade: 'views on the top clip', texto: '26K likes. 36 seconds long.' },
       ],
       cortes: 'Most-viewed clips', views: 'views', verTikTok: 'Watch on TikTok',
       nota: 'Rendered with Pad Cut AI’s engine: cuts on word boundaries, close-up reframing, one-word captions, on-screen headline, cover and audio at −14 LUFS. In the two batches cut from this interview, the moments were selected by an AI agent working from my editorial rules and reviewed frame by frame; the app’s built-in automatic pick was not used.',
@@ -103,11 +104,11 @@ const t = en
       h1: 'Construí a ferramenta que corta os meus vídeos.',
       lead: 'O Pad Cut AI é um app desktop para macOS e Windows que transforma um vídeo longo em cortes verticais prontos para postar: transcrição, cortes no quadro exato, enquadramento no rosto, legenda, capa e texto do post. Eu projetei, construí e uso em produção.',
       linkMotor: 'Motor de edição no GitHub', linkPerfil: 'Perfil no GitHub',
-      producao: 'Em produção', rotuloNumeros: 'Números públicos do TikTok em 01/12/2026',
+      producao: 'Em produção', rotuloNumeros: 'Números do TikTok Studio em 09/12/2026',
       numeros: [
-        { valor: '646 mil', unidade: 'visualizações no total', texto: '61 cortes publicados no canal de cortes @cortesalfredo01 desde setembro de 2026.' },
+        { valor: '849 mil', unidade: 'visualizações no total', texto: '83 cortes publicados no canal de cortes @cortesalfredo01 desde setembro de 2026.' },
         { valor: '540 mil', unidade: 'visualizações nos primeiros 8 dias', texto: 'Um lote de 10 cortes tirados de uma entrevista de 96 minutos, publicados de 20 a 25/11/2026.' },
-        { valor: '442 mil', unidade: 'visualizações no corte mais visto', texto: '24 mil curtidas. 36 segundos de duração.' },
+        { valor: '472 mil', unidade: 'visualizações no corte mais visto', texto: '26 mil curtidas. 36 segundos de duração.' },
       ],
       cortes: 'Cortes mais vistos', views: 'visualizações', verTikTok: 'Ver no TikTok',
       nota: 'Renderizados com o motor do Pad Cut AI: corte na borda das palavras, close no rosto, legenda de uma palavra, manchete na tela, capa e áudio em −14 LUFS. Nos dois lotes tirados dessa entrevista, os trechos foram escolhidos por um agente de IA seguindo as minhas regras editoriais e revisados quadro a quadro; a escolha automática do app não foi usada.',

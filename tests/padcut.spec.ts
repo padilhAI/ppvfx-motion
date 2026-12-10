@@ -8,7 +8,7 @@ const GITHUB = 'https://github.com/padilhAI';
 const MOTOR = `${GITHUB}/padcut-core`;
 const LINKEDIN = 'https://www.linkedin.com/in/paulopadilhai/';
 const ENTREVISTA = 'https://www.youtube.com/watch?v=d_0J2LR7DU8';
-const CORTES = ['7710356522370452757', '7710361905746955540', '7710360137956953365', '7710358117724294420', '7712682725810998548', '7712685868481252629']
+const CORTES = ['7710356522370452757', '7710361905746955540', '7710360137956953365', '7712685868481252629', '7712682725810998548', '7710358117724294420']
   .map((id) => `https://www.tiktok.com/@cortesalfredo01/video/${id}`);
 const HOSTS = ['github.com', 'www.linkedin.com', 'www.tiktok.com', 'www.youtube.com', 'wa.me', 'www.instagram.com'];
 
@@ -17,15 +17,15 @@ const PAGINAS = [
     rota: 'en/pad-cut-ai/', lang: 'en', trocar: 'Ver em português', voltar: 'View in English',
     titulo: 'Pad Cut AI: software by Paulo Padilha', h1: 'I built the tool my clips are cut with.',
     secoes: ['In production', 'How it works', 'Under the hood', 'More software', 'Open to remote roles with international teams.'],
-    tiktok: 'Watch on TikTok', primeiroCorte: /36 s\s*442K views/, numeros: ['646K', '540K', '442K'],
-    ingles: 'Advanced English (C1)', rotuloNumeros: 'Public TikTok counts on 1 Dec 2026', fonte: 'an interview published by Alfredo Soares on YouTube',
+    tiktok: 'Watch on TikTok', primeiroCorte: /36 s\s*472K views/, numeros: ['849K', '540K', '472K'],
+    ingles: 'Advanced English (C1)', rotuloNumeros: 'TikTok Studio counts on 9 Dec 2026', fonte: 'an interview published by Alfredo Soares on YouTube',
   },
   {
     rota: 'pad-cut-ai/', lang: 'pt-BR', trocar: 'View in English', voltar: 'Ver em português',
     titulo: 'Pad Cut AI: software de Paulo Padilha', h1: 'Construí a ferramenta que corta os meus vídeos.',
     secoes: ['Em produção', 'Como funciona', 'Por dentro', 'Mais software', 'Aberto a vagas remotas em times internacionais.'],
-    tiktok: 'Ver no TikTok', primeiroCorte: /36 s\s*442 mil visualizações/, numeros: ['646 mil', '540 mil', '442 mil'],
-    ingles: 'Inglês avançado (C1)', rotuloNumeros: 'Números públicos do TikTok em 01/12/2026', fonte: 'entrevista publicada por Alfredo Soares no YouTube',
+    tiktok: 'Ver no TikTok', primeiroCorte: /36 s\s*472 mil visualizações/, numeros: ['849 mil', '540 mil', '472 mil'],
+    ingles: 'Inglês avançado (C1)', rotuloNumeros: 'Números do TikTok Studio em 09/12/2026', fonte: 'entrevista publicada por Alfredo Soares no YouTube',
   },
 ];
 
