@@ -4,11 +4,7 @@ import { Image, Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import CardVideo from '../../components/CardVideo.astro';
 import VitrineIA from '../../components/VitrineIA.astro';
-import CardsHolograficos from '../../components/CardsHolograficos.astro';
-import FundoVideo from '../../components/FundoVideo.astro';
 import Icone from '../../components/Icone.astro';
-import fundoPremiere from '../../assets/fundos/timeline-premiere.jpg';
-import fundoAE from '../../assets/fundos/timeline-ae.jpg';
 import padcutIcon from '../../assets/padcut/padcut-icon.png';
 import { contato, linkWhatsApp } from '../../config/site';
 import { url } from '../../lib/url';
@@ -26,8 +22,7 @@ const experience = [
 ];
 ---
 <Base idioma="en" caminho="en/" titulo="Paulo Padilha — Video Editor & Motion Designer" descricao="Video editing and motion design for social media, brands and educational content. Explore Paulo Padilha’s work. Based in Brazil, open to remote opportunities.">
-  <section id="home" class="container hero com-fundo">
-    <FundoVideo arquivo="fundo-timeline-premiere.mp4" poster={fundoPremiere} intensidade="topo" sangrar />
+  <section id="home" class="container hero">
     <div class="intro">
       <p class="eyebrow">Paulo Padilha / PP VFX</p>
       <h1>Video editor.{' '}<br /><span class="grad-text">Motion{' '}<br />designer.</span></h1>
@@ -48,8 +43,7 @@ const experience = [
     </div>
   </section>
 
-  <section id="work" class="container work section com-fundo">
-    <FundoVideo arquivo="fundo-timeline-ae.mp4" poster={fundoAE} sangrar />
+  <section id="work" class="container work section">
     <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2>Footage meets{' '}<br />motion.</h2></div><p>Explore the finished pieces and the part I contributed to each project.</p></div>
     <div class="work-grid">
       {selected.map(p => <div class="work-item">
@@ -59,14 +53,12 @@ const experience = [
     </div>
   </section>
 
-  <section id="ai" class="container section com-fundo">
-    <CardsHolograficos sangrar />
-    <div class="section-heading"><div><p class="eyebrow">New · AI in motion and editing</p><h2>AI-made{' '}<br /><span class="grad-text">videos.</span></h2></div><p>A still photo becomes a moving scene: AI separates the layers and builds depth; camera, light and typography are motion design. And an AI agent operates Premiere Pro to assemble the edit I direct.</p></div>
+  <section id="ai" class="container section">
+    <div class="section-heading"><div><p class="eyebrow">AI · 3D · motion</p><h2>Motion with AI{' '}<br /><span class="grad-text">and 3D.</span></h2></div><p>A still photo becomes a moving scene: AI separates the layers and builds depth; camera, light and typography are motion design. An AI agent also operates Premiere Pro to assemble the edit I direct.</p></div>
     <VitrineIA idioma="en" />
   </section>
 
-  <section id="studies" class="section studies com-fundo">
-    <FundoVideo arquivo="fundo-timeline-ae.mp4" poster={fundoAE} />
+  <section id="studies" class="section studies">
     <div class="container">
       <div class="section-heading"><div><p class="eyebrow">Animation studies</p><h2>Exploring visual{' '}<br />storytelling.</h2></div><p>Test pieces exploring identity, historical imagery and educational animation.</p></div>
       <div class="studies-grid">
@@ -104,17 +96,17 @@ const experience = [
   <section id="contact" class="section contact">
     <div class="container contact-grid">
       <div><p class="eyebrow">Remote opportunities</p><h2>Let’s talk{' '}<br /><span class="grad-text">about the role.</span></h2></div>
-      <div><p>I’m open to video editing and motion design opportunities with teams in the United States, Canada, Portugal and Brazil.</p><dl class="availability"><div><dt>Based in</dt><dd>Belém, Brazil · UTC−3</dd></div><div><dt>Work setup</dt><dd>Remote from Brazil</dd></div><div><dt>Languages</dt><dd>Portuguese · Advanced English (C1)</dd></div></dl><div class="actions"><a class="btn btn-claro" href={contato.linkedin} target="_blank" rel="noopener noreferrer">Contact on LinkedIn <Icone nome="externo" /></a><a class="btn btn-contorno" href={message} target="_blank" rel="noopener noreferrer"><Icone nome="whatsapp" /> WhatsApp</a></div></div>
+      <div><p>I’m open to video editing and motion design opportunities with teams in the United States, Canada, Portugal and Brazil.</p><dl class="availability"><div><dt>Based in</dt><dd>Belém, Brazil · UTC−3</dd></div><div><dt>Work setup</dt><dd>Remote from Brazil</dd></div><div><dt>Languages</dt><dd>Portuguese · Advanced English (C1)</dd></div></dl><dl class="availability links"><div><dt>Email</dt><dd><a href={`mailto:${contato.email}`}>{contato.email}</a></dd></div><div><dt>Portfolio</dt><dd><a href={contato.behance} target="_blank" rel="noopener noreferrer">Behance <Icone nome="externo" /></a></dd></div></dl><div class="actions"><a class="btn btn-claro" href={`mailto:${contato.email}`}>Email me</a><a class="btn btn-contorno" href={contato.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Icone nome="externo" /></a><a class="btn btn-contorno" href={message} target="_blank" rel="noopener noreferrer"><Icone nome="whatsapp" /> WhatsApp</a></div></div>
     </div>
   </section>
 </Base>
 
 <style>
   .hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 48px; padding-block: clamp(56px, 7vw, 100px); min-height: 690px; }
-  .eyebrow { color: var(--from); text-transform: uppercase; font-size: .75rem; letter-spacing: .14em; font-weight: 600; margin-bottom: 22px; }
-  h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.045em; line-height: 1.03; }
-  h1 { font-size: clamp(2.1rem, 4.1vw, 3.35rem); hyphens: none; }
-  h2 { font-size: clamp(2.35rem, 4.7vw, 3.6rem); }
+  .eyebrow { color: var(--muted); text-transform: uppercase; font-size: .72rem; margin-bottom: 22px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.005em; line-height: 1.03; }
+  h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: .95; hyphens: none; }
+  h2 { font-size: clamp(2.6rem, 5.2vw, 4.2rem); line-height: .98; }
   h3 { font-size: 1.1rem; line-height: 1.35; margin-bottom: 10px; }
   .lead { font-size: 1.2rem; max-width: 490px; margin-top: 28px; color: var(--muted); }
   .location { margin-top: 22px; font-size: .88rem; }
@@ -122,8 +114,7 @@ const experience = [
   .text-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .9rem; text-underline-offset: 5px; }
   .text-link :global(svg) { width: 14px; height: 14px; flex-shrink: 0; }
   .filmstrip { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); align-items: center; gap: 12px; padding-block: 35px; }
-  .frame { position: relative; overflow: hidden; border-radius: 10px; border: 1px solid var(--border); aspect-ratio: 9 / 16; text-decoration: none; box-shadow: 0 18px 50px #0006; transform: translateY(var(--y, 0px)); transition: transform var(--t-fast) ease-out; }
-  .frame-0 { --y: 28px; }.frame-2 { --y: -28px; }
+  .frame { position: relative; overflow: hidden; border-radius: 10px; border: 1px solid var(--border); aspect-ratio: 9 / 16; text-decoration: none; transform: translateY(var(--y, 0px)); transition: transform var(--t-fast) ease-out; }
   @media (hover: hover) { .frame:hover { transform: translateY(calc(var(--y, 0px) - 6px)); } }
   .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .frame span { position: absolute; bottom: 0; left: 0; right: 0; padding: 50px 12px 14px; background: linear-gradient(transparent, #090c12); color: #fff; font-size: .75rem; line-height: 1.4; }
@@ -135,8 +126,8 @@ const experience = [
   .work-item { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0,1fr); align-items: center; gap: 24px; }
   .project-copy p { color: var(--muted); font-size: .9rem; }
   .project-copy .role { margin-top: 24px; color: var(--text); }
-  .role span { display: block; text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; color: var(--from); margin-bottom: 6px; }
-  .studies { background: #1b1f2a55; }
+  .role span { display: block; text-transform: uppercase; letter-spacing: .08em; font-family: var(--font-mono); font-size: .7rem; color: var(--muted); margin-bottom: 6px; }
+  .studies { background: transparent; }
   .studies-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; }
   .study { min-width: 0; }.study.portrait { grid-row: span 2; max-width: 320px; margin-inline: auto; }
   .study h3 { margin-top: 16px; }.study p { color: var(--muted); font-size: .9rem; }
@@ -152,9 +143,12 @@ const experience = [
   .experience { display: grid; grid-template-columns: 1fr 1.15fr; gap: 100px; }
   .about-intro > p:not(.eyebrow) { color: var(--muted); margin-top: 28px; }
   .timeline li { padding-block: 25px; border-bottom: 1px solid var(--border); }.timeline li:first-child { padding-top: 0; }
-  .timeline p { color: var(--muted); font-size: .9rem; }.timeline .dates { font-size: .75rem; margin-bottom: 10px; color: var(--from); }.timeline .job-role { color: var(--text); margin-bottom: 8px; }
-  .contact { background: #1b1f2a66; }.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 65px; }
+  .timeline p { color: var(--muted); font-size: .9rem; }.timeline .dates { font-size: .75rem; margin-bottom: 10px; color: var(--muted); font-family: var(--font-mono); }.timeline .job-role { color: var(--text); margin-bottom: 8px; }
+  .contact { background: transparent; }.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 65px; }
   .contact-grid > div > p:not(.eyebrow) { color: var(--muted); }
+  .availability a { text-underline-offset: 4px; display: inline-flex; align-items: center; gap: 6px; }
+  .availability a :global(svg) { width: 13px; height: 13px; }
+  .links { margin-top: 0 !important; }
   .availability { margin-top: 28px; font-size: .85rem; }.availability div { display: grid; grid-template-columns: 100px 1fr; gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--border); }.availability dt { color: var(--muted); }
   @media (max-width: 1050px) { .software { grid-template-columns: auto minmax(0, 1fr); gap: 28px; }.software .btn { grid-column: 1 / -1; justify-self: start; }.hero { gap: 28px; }.work-item { grid-template-columns: 1fr; }.work-item :global(.card) { width: min(100%, 280px); margin-inline: auto; }.experience { gap: 45px; } }
   @media (max-width: 700px) {

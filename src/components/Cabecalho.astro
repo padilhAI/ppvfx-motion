@@ -46,18 +46,18 @@ const destino = (hash: string) => url(en ? `en/${hash}` : hash);
 <style>
   .cabecalho {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(14, 16, 22, 0.82);
-    border-bottom: 1px solid rgba(47, 53, 70, 0.6);
+    background: rgba(17, 17, 17, 0.9);
+    border-bottom: 1px solid var(--border);
     padding-top: env(safe-area-inset-top);
   }
   @supports (backdrop-filter: blur(12px)) {
-    .cabecalho { backdrop-filter: blur(12px); background: rgba(14, 16, 22, 0.7); }
+    .cabecalho { backdrop-filter: blur(12px); background: rgba(17, 17, 17, 0.8); }
   }
   .idioma { font-size: .8rem; min-width: 44px; min-height: 44px; display: grid; place-items: center; text-underline-offset: 5px; }
   .barra { display: flex; align-items: center; gap: var(--s-4); height: var(--header-h); }
   .logo {
-    font-family: var(--font-display); font-weight: 800; font-size: 1.25rem;
-    letter-spacing: -0.02em; text-decoration: none;
+    font-family: var(--font-display); font-weight: 400; font-size: 1.25rem;
+    letter-spacing: -0.005em; text-decoration: none;
     display: inline-flex; align-items: center; min-height: 44px; margin-right: auto;
   }
   .menu ul { display: flex; gap: var(--s-1); }

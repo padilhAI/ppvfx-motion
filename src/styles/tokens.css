@@ -1,23 +1,24 @@
-/* Tokens da identidade PP VFX: fundo escuro, laranja → roxo. */
+/* Tokens da identidade PP VFX: editorial sóbrio, fundo neutro escuro, sem degradê nem neon (20/12/2026). */
 :root {
   /* cores */
-  --bg: #0e1016;
-  --surface: #1b1f2a;
-  --surface-2: #212531;
-  --border: #2f3546;
-  --text: #ece7e1;
-  --muted: #a9abb2;
-  --from: #ffaa40;
-  --to: #a855f7;
-  --neon: #a855f7;
-  --neon-soft: rgba(168, 85, 247, 0.5);
-  --pink: #ec4899;
+  --bg: #111111;
+  --surface: #171717;
+  --surface-2: #1d1d1d;
+  --border: #2b2b2b;
+  --text: #eceae4;
+  --muted: #a19c93;
+  --from: #c9b89c;
+  --to: #eceae4;
+  --neon: #eceae4;
+  --neon-soft: rgba(236, 234, 228, 0.45);
+  --pink: #c9b89c;
   --ok: #68cd86;
-  --grad: linear-gradient(90deg, var(--from), var(--to));
-  --line: linear-gradient(90deg, transparent, var(--pink) 20%, var(--neon) 80%, transparent);
+  --grad: linear-gradient(var(--text), var(--text));
+  --line: linear-gradient(var(--border), var(--border));
 
   /* tipografia */
-  --font-display: 'Syne', 'Arial Black', system-ui, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --font-body: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fs-xs: 0.78rem;
   --fs-sm: 0.875rem;
@@ -44,9 +45,9 @@
   --header-h: 68px;
 
   /* bordas */
-  --r-sm: 10px;
-  --r-md: 18px;
-  --r-lg: 24px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
   --r-pill: 999px;
 
   /* movimento */

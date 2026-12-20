@@ -69,7 +69,7 @@ test('página interna acessada direto e atualizada: rotas e recursos íntegros',
     await page.goto(`projetos/${p.slug}/`);
     await page.reload();
     await expect(page.locator('h1')).toHaveText(p.titulo);
-    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(14, 16, 22)');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(17, 17, 17)');
     await page.getByRole('link', { name: 'Todos os trabalhos' }).click();
     await expect(page).toHaveURL(/\/ppvfx-motion\/#work$/);
   }

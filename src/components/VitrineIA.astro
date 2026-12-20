@@ -7,16 +7,14 @@ import { Image } from 'astro:assets';
 import VideoIA from './VideoIA.astro';
 import Icone from './Icone.astro';
 
-import simboloFebracis from '../assets/ia/febracis-simbolo.webp';
 import logoFebracis from '../assets/ia/febracis-logo.webp';
 import logoRoi from '../assets/ia/roi-makers-logo.webp';
-import fernandoRecorte from '../assets/ia/fernando-miranda-recorte.webp';
-import fernandoPalco from '../assets/ia/fernando-miranda-palco.jpg';
 import capaBelem from '../assets/ia/capa-febracis-cis-belem.jpg';
 import capaVitoria from '../assets/ia/capa-febracis-cis-vitoria.jpg';
 import capaRoi from '../assets/ia/capa-roi-makers-fernando-miranda.jpg';
 import capaPitch from '../assets/ia/capa-pitch-ia-aplicada-aos-negocios.jpg';
 import capaGrowth from '../assets/ia/capa-aftermovie-treinamento-growth.jpg';
+import capaWise from '../assets/ia/capa-wise-cartao.jpg';
 
 const reelGrowth = 'https://www.instagram.com/reel/DgFtKpYh3ec/';
 
@@ -43,6 +41,10 @@ const t = en
       roi: 'ROI Makers · Fernando Miranda in Belém',
       tecnica: ['9:16 stories', '3D parallax with AI', 'Motion design'],
       tecnicaH: ['16:9', '3D parallax with AI', 'Motion design'],
+      wiseSelo: 'Unofficial concept', wiseTitulo: 'Wise — São Paulo to Lisbon',
+      wiseTexto: 'A 3D motion study for the Wise card: the cards fan out, a phone sends €10 from São Paulo to Lisbon and the brand closes the film. Built from the Cartão LABS template (99phx); I adapted the cards, app screens and logo to the Wise brand. Not affiliated with Wise.',
+      wise: 'Wise card · São Paulo to Lisbon (unofficial concept)',
+      tecnicaWise: ['16:9 · 33 s', '3D motion', 'Brand adaptation'],
     }
   : {
       growthSelo: 'Premiere operado por IA', growthTitulo: 'Aftermovie do Treinamento de Growth',
@@ -62,6 +64,10 @@ const t = en
       roi: 'ROI Makers · Fernando Miranda em Belém',
       tecnica: ['Stories 9:16', 'Paralaxe 3D com IA', 'Motion design'],
       tecnicaH: ['16:9', 'Paralaxe 3D com IA', 'Motion design'],
+      wiseSelo: 'Conceito não oficial', wiseTitulo: 'Wise — De São Paulo a Lisboa',
+      wiseTexto: 'Estudo de motion 3D para o cartão da Wise: os cartões se abrem, um celular envia €10 de São Paulo para Lisboa e a marca fecha o filme. Feito a partir do template Cartão LABS (99phx); adaptei cartões, telas do app e logo para a marca Wise. Sem vínculo com a Wise.',
+      wise: 'Cartão Wise · De São Paulo a Lisboa (conceito não oficial)',
+      tecnicaWise: ['16:9 · 33 s', 'Motion 3D', 'Adaptação de marca'],
     };
 ---
 <div class="vitrines">
@@ -79,7 +85,6 @@ const t = en
 
   <!-- FEBRACIS: símbolo dourado ao fundo -->
   <article class="vitrine febracis rv" aria-labelledby="ia-febracis">
-    <Image src={simboloFebracis} alt="" class="fundo-simbolo" widths={[480, 732]} sizes="(max-width: 800px) 90vw, 560px" loading="lazy" decoding="async" />
     <div class="texto">
       <Image src={logoFebracis} alt="Febracis" class="logo-cliente logo-febracis" width={180} loading="lazy" decoding="async" />
       <p class="selo">{t.febracisSelo}</p>
@@ -97,7 +102,7 @@ const t = en
   <!-- DESTAQUE: pitch horizontal -->
   <article class="vitrine pitch rv" aria-labelledby="ia-pitch">
     <div class="texto">
-      <p class="selo selo-grad">{t.pitchSelo}</p>
+      <p class="selo">{t.pitchSelo}</p>
       <h3 id="ia-pitch">{t.pitchTitulo}</h3>
       <p>{t.pitchTexto}</p>
       <ul class="chips" role="list">{t.tecnicaH.map((c) => <li>{c}</li>)}</ul>
@@ -105,9 +110,20 @@ const t = en
     <VideoIA arquivo="pitch-ia-aplicada-aos-negocios.mp4" capa={capaPitch} titulo={t.pitch} formato="horizontal" idioma={idioma} />
   </article>
 
+
+  <!-- WISE: estudo de motion 3D do cartão (conceito não oficial), incluído em 20/12/2026 a pedido do responsável -->
+  <article class="vitrine pitch rv" aria-labelledby="ia-wise">
+    <div class="texto">
+      <p class="selo">{t.wiseSelo}</p>
+      <h3 id="ia-wise">{t.wiseTitulo}</h3>
+      <p>{t.wiseTexto}</p>
+      <ul class="chips" role="list">{t.tecnicaWise.map((c) => <li>{c}</li>)}</ul>
+    </div>
+    <VideoIA arquivo="wise-cartao-sao-paulo-lisboa.mp4" capa={capaWise} titulo={t.wise} formato="horizontal" idioma={idioma} />
+  </article>
+
   <!-- ROI MAKERS: Fernando Miranda no palco -->
   <article class="vitrine roi rv" aria-labelledby="ia-roi">
-    <Image src={fernandoPalco} alt="" class="fundo-palco" widths={[900, 1800]} sizes="(max-width: 800px) 100vw, 1200px" loading="lazy" decoding="async" />
     <div class="texto">
       <Image src={logoRoi} alt="ROI Makers" class="logo-cliente logo-roi" width={150} loading="lazy" decoding="async" />
       <p class="selo">{t.roiSelo}</p>
@@ -116,140 +132,52 @@ const t = en
       <ul class="chips" role="list">{t.tecnica.map((c) => <li>{c}</li>)}</ul>
     </div>
     <div class="palco">
-      <Image src={fernandoRecorte} alt="" class="recorte" widths={[311, 622]} sizes="(max-width: 800px) 45vw, 300px" loading="lazy" decoding="async" />
       <div class="unico"><VideoIA arquivo="roi-makers-fernando-miranda.mp4" capa={capaRoi} titulo={t.roi} formato="vertical" idioma={idioma} /></div>
     </div>
   </article>
 </div>
 
 <style>
-  .vitrines { display: grid; gap: clamp(1.5rem, 4vw, 2.5rem); }
+  /* Sóbrio (20/12/2026): todas as vitrines iguais, fundo neutro, sem brilho nem marca d'água. */
+  .vitrines { display: grid; gap: 0; border-top: 1px solid var(--border); }
   .vitrine {
-    position: relative; isolation: isolate; overflow: hidden;
     display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center;
     gap: clamp(1.5rem, 4vw, 3.5rem);
-    padding: clamp(1.5rem, 4vw, 3.5rem);
-    border: 1px solid var(--border); border-radius: var(--r-lg);
-    background: var(--surface);
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--border);
   }
-  .texto { position: relative; z-index: 1; }
   .texto h3 {
-    font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
-    font-size: clamp(1.35rem, 0.9rem + 2.2vw, 2.4rem); line-height: 1.05; letter-spacing: -0.02em;
-    margin-bottom: var(--s-4);
-    hyphens: manual; overflow-wrap: normal; text-wrap: balance;
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(1.9rem, 1rem + 2.6vw, 3rem); line-height: 1; letter-spacing: -0.005em;
+    margin-bottom: var(--s-4); text-wrap: balance;
   }
-  .texto h3 small { display: block; margin-top: var(--s-2); font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.14em; color: var(--muted); }
-  .texto > p:not(.selo) { color: var(--muted); max-width: 46ch; margin-bottom: var(--s-4); }
-  .texto .frase { color: var(--text) !important; font-weight: 600; }
-  .selo {
-    display: inline-block; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    padding: 5px 12px; border-radius: var(--r-pill); margin-bottom: var(--s-4);
-    border: 1px solid currentColor;
-  }
-  .selo-grad { background: var(--grad); color: var(--bg); border-color: transparent; }
-  .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
-  .chips li {
-    font-size: var(--fs-xs); letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 6px 12px; border-radius: var(--r-pill);
-    background: rgba(14, 16, 22, 0.55); border: 1px solid var(--border); color: var(--muted);
-  }
-  .logo-cliente { display: block; height: auto; margin-bottom: var(--s-5); }
-
-  /* ── Growth (aftermovie) ── */
-  .growth {
-    --laranja: #ff7a45;
-    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-    background:
-      radial-gradient(90% 80% at 0% 100%, rgba(241, 87, 34, 0.24), transparent 62%),
-      radial-gradient(60% 60% at 100% 0%, rgba(241, 87, 34, 0.08), transparent 60%),
-      #0c0c0e;
-    border-color: rgba(241, 87, 34, 0.38);
-  }
-  .growth .texto { order: 2; }
-  .growth .solo { order: 1; width: 100%; max-width: 300px; justify-self: center; }
-  .growth .selo { color: var(--laranja); }
-  .growth .chips li { border-color: rgba(241, 87, 34, 0.3); }
+  .texto h3 small { display: block; margin-top: var(--s-2); font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .texto > p:not(.selo) { color: var(--muted); max-width: 52ch; margin-bottom: var(--s-4); }
+  .texto .frase { color: var(--text) !important; }
+  .selo { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--s-3); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); margin-top: var(--s-4); }
+  .chips li { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .chips li + li::before { content: '·'; margin-right: var(--s-4); }
+  .logo-cliente { display: block; height: auto; margin-bottom: var(--s-5); opacity: 0.85; }
+  .logo-febracis { width: 150px; } .logo-roi { width: 130px; }
   .texto .mais { margin-bottom: 0; }
   .texto .mais a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text); text-decoration: underline; text-underline-offset: 5px; }
   .texto .mais :global(svg) { width: 14px; height: 14px; flex-shrink: 0; }
-
-  /* ── Febracis ── */
-  .febracis {
-    --ouro: #d9a93b;
-    background:
-      radial-gradient(120% 90% at 85% 10%, rgba(30, 70, 140, 0.45), transparent 60%),
-      radial-gradient(80% 70% at 10% 100%, rgba(217, 169, 59, 0.16), transparent 60%),
-      #0b1222;
-    border-color: rgba(217, 169, 59, 0.35);
-  }
-  .fundo-simbolo {
-    position: absolute; z-index: -1; pointer-events: none;
-    left: 34%; top: 50%; transform: translateY(-50%);
-    height: 135%; width: auto; opacity: 0.3;
-    filter: drop-shadow(0 0 60px rgba(217, 169, 59, 0.45));
-  }
-  .logo-febracis { width: 180px; }
-  .febracis .selo { color: var(--ouro); }
-  .febracis .chips li { border-color: rgba(217, 169, 59, 0.3); }
-  .dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.5rem); max-width: 560px; justify-self: end; width: 100%; }
-  .dupla li:nth-child(2) { transform: translateY(8%); }
-
-  /* ── Pitch ── */
-  .pitch {
-    grid-template-columns: 1fr;
-    background:
-      radial-gradient(70% 80% at 50% 110%, rgba(255, 120, 30, 0.28), transparent 65%),
-      radial-gradient(60% 60% at 0% 0%, rgba(168, 85, 247, 0.18), transparent 60%),
-      var(--surface);
-    border-color: transparent;
-    background-clip: padding-box;
-    box-shadow: 0 0 0 1px rgba(255, 140, 50, 0.35), 0 0 60px rgba(255, 120, 30, 0.12);
-  }
+  .growth { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+  .growth .texto { order: 2; }
+  .growth .solo { order: 1; width: 100%; max-width: 300px; justify-self: center; }
+  .dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.25rem); max-width: 560px; justify-self: end; width: 100%; }
+  .pitch { grid-template-columns: 1fr; }
   .pitch .texto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--s-7); align-items: end; }
   .pitch .selo, .pitch h3 { grid-column: 1; }
-  .pitch .texto > p:not(.selo) { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-bottom: var(--s-4); }
+  .pitch .texto > p:not(.selo) { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
   .pitch .chips { grid-column: 2; margin-top: 0; }
-  .pitch .selo { justify-self: start; }
-
-  /* ── ROI Makers ── */
-  .roi { background: #08080a; border-color: rgba(220, 40, 40, 0.3); }
-  .fundo-palco {
-    position: absolute; inset: 0; z-index: -2; pointer-events: none;
-    width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%;
-    opacity: 0.35;
-  }
-  .roi::before {
-    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      linear-gradient(90deg, rgba(8, 8, 10, 0.96) 25%, rgba(8, 8, 10, 0.55) 60%, rgba(8, 8, 10, 0.75)),
-      radial-gradient(60% 70% at 75% 60%, rgba(220, 40, 40, 0.22), transparent 70%);
-  }
-  .logo-roi { width: 150px; }
-  .roi .selo { color: #f0c46a; }
-  .palco { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 300px); align-items: end; justify-self: end; width: 100%; max-width: 600px; }
-  .recorte {
-    grid-column: 1; grid-row: 1; justify-self: end; align-self: end;
-    width: 115%; max-width: none; height: auto; margin-right: -22%;
-    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
-    pointer-events: none;
-  }
-  .unico { grid-column: 2; grid-row: 1; position: relative; z-index: 1; }
-
-  /* ── Responsivo ── */
+  .palco { justify-self: end; width: 100%; max-width: 300px; }
   @media (max-width: 900px) {
-    .vitrine { grid-template-columns: 1fr; }
+    .vitrine, .growth { grid-template-columns: 1fr; }
     .growth .texto, .growth .solo { order: 0; }
     .dupla, .palco { justify-self: center; }
-    .dupla li:nth-child(2) { transform: none; }
     .pitch .texto { grid-template-columns: 1fr; }
     .pitch .texto > p:not(.selo), .pitch .chips { grid-column: 1; grid-row: auto; }
-    .pitch .chips { margin-bottom: var(--s-2); }
-    .fundo-simbolo { right: -18%; top: auto; bottom: -4%; transform: none; height: 62%; opacity: 0.26; }
-    .roi::before { background: linear-gradient(180deg, rgba(8, 8, 10, 0.95) 30%, rgba(8, 8, 10, 0.6) 70%, rgba(8, 8, 10, 0.85)); }
-  }
-  @media (max-width: 520px) {
-    .palco { grid-template-columns: 0.8fr minmax(0, 1.2fr); }
-    .recorte { width: 130%; margin-right: -30%; }
   }
 </style>

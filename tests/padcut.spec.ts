@@ -10,7 +10,7 @@ const LINKEDIN = 'https://www.linkedin.com/in/paulopadilhai/';
 const ENTREVISTA = 'https://www.youtube.com/watch?v=d_0J2LR7DU8';
 const CORTES = ['7710356522370452757', '7710361905746955540', '7710360137956953365', '7712685868481252629', '7712682725810998548', '7710358117724294420']
   .map((id) => `https://www.tiktok.com/@cortesalfredo01/video/${id}`);
-const HOSTS = ['github.com', 'www.linkedin.com', 'www.tiktok.com', 'www.youtube.com', 'wa.me', 'www.instagram.com'];
+const HOSTS = ['github.com', 'www.linkedin.com', 'www.tiktok.com', 'www.youtube.com', 'wa.me', 'www.instagram.com', 'www.behance.net'];
 
 const PAGINAS = [
   {
