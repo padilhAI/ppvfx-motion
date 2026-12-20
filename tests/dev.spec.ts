@@ -10,7 +10,7 @@ const SITE = `${GITHUB}/ppvfx-motion`;
 const LINKEDIN = 'https://www.linkedin.com/in/paulopadilhai/';
 const EMAIL = 'mailto:contato.pdlh@gmail.com';
 // www.youtube.com: link de reserva do player, presente em todas as páginas (fica oculto aqui).
-const HOSTS = ['github.com', 'www.linkedin.com', 'wa.me', 'www.instagram.com', 'www.youtube.com'];
+const HOSTS = ['github.com', 'www.linkedin.com', 'wa.me', 'www.instagram.com', 'www.youtube.com', 'www.behance.net'];
 
 const PAGINAS = [
   {

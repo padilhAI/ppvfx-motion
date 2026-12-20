@@ -67,7 +67,9 @@ test('menu inglês leva à seção e contatos abrem no destino esperado', async 
   await page.locator('#menu-principal').getByRole('link',{name:'Experience',exact:true}).click();
   await expect(page).toHaveURL(/en\/#about$/);
   await expect(page.locator('#menu-principal')).toBeHidden();
-  await expect(page.locator('#contact a').first()).toHaveAttribute('href','https://www.linkedin.com/in/paulopadilhai/');
+  await expect(page.locator('#contact a').first()).toHaveAttribute('href','mailto:contato.pdlh@gmail.com');
+  await expect(page.locator('#contact a[href="https://www.linkedin.com/in/paulopadilhai/"]')).toHaveCount(1);
+  await expect(page.locator('#contact a[href="https://www.behance.net/padilhap71383f"]')).toHaveCount(1);
   const wa = await page.locator('#contact a[href*="wa.me"]').getAttribute('href');
   expect(new URL(wa!).searchParams.get('text')).toContain('remote video editing');
 });

@@ -69,13 +69,13 @@ const sizes = tamanhos ?? (vertical ? '(max-width: 640px) 68vw, 300px' : '(max-w
   .card:focus-within .aparelho {
     transform: translateY(-6px);
     border-color: var(--neon-soft);
-    box-shadow: 0 0 32px rgba(168, 85, 247, 0.14);
+    box-shadow: none;
   }
   @media (hover: hover) {
     .card:hover .aparelho {
       transform: translateY(-6px);
       border-color: var(--neon-soft);
-      box-shadow: 0 0 32px rgba(168, 85, 247, 0.14);
+      box-shadow: none;
     }
     .card:hover .capa :global(img) { transform: scale(1.04); }
     .card:hover .play { transform: translate(-50%, -50%) scale(1.1); }
@@ -147,4 +147,11 @@ const sizes = tamanhos ?? (vertical ? '(max-width: 640px) 68vw, 300px' : '(max-w
   }
   .ver:hover { color: var(--text); }
   .ver :global(svg) { width: 14px; height: 14px; }
+
+  /* Sóbrio (20/12/2026): sem moldura de aparelho, só o quadro do vídeo. */
+  .celular .aparelho, .notebook .aparelho { padding: 0; border-radius: var(--r-sm); background: none; }
+  .celular .capa, .notebook .capa { border-radius: var(--r-sm); }
+  .ilha, .entalhe, .base { display: none; }
+  .aparelho::before, .aparelho::after { content: none !important; }
+  .card:hover .aparelho, .card:focus-within .aparelho { transform: none; border-color: var(--muted); }
 </style>

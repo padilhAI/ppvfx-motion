@@ -89,7 +89,7 @@ const rotulos = {
     position: relative;
     background: var(--surface);
     border: 1px solid var(--border);
-    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+    box-shadow: none;
   }
 
   /* Celular (vertical) */
@@ -146,4 +146,10 @@ const rotulos = {
   .tocando .ic-pausa { opacity: 0.75; }
   .tocando .alternar:hover .ic-pausa, .tocando .alternar:focus-visible .ic-pausa { opacity: 1; }
   @media (hover: none) { .tocando .ic-pausa { opacity: 0.9; } }
+
+  /* Sóbrio (20/12/2026): sem moldura de aparelho, só o quadro do vídeo. */
+  .celular .aparelho, .notebook .aparelho { padding: 0; border-radius: var(--r-sm); background: none; }
+  .celular .tela, .notebook .tela { border-radius: var(--r-sm); }
+  .ilha, .entalhe, .base { display: none; }
+  .aparelho::before, .aparelho::after { content: none !important; }
 </style>

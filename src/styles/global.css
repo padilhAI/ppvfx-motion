@@ -22,6 +22,7 @@ body {
   font-size: var(--fs-md);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
   overflow-x: clip;
 }
 
@@ -37,7 +38,7 @@ p { text-wrap: pretty; }
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--pink), var(--neon));
+  background: var(--border);
   border-radius: 10px;
   border: 2px solid var(--bg);
 }
@@ -70,18 +71,16 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 }
 a, button { touch-action: manipulation; }
 
-.grad-text {
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--from);
-}
+.grad-text { font-family: var(--font-display); font-style: italic; font-weight: 400; color: var(--from); }
+
+/* Títulos em serifa editorial (uma espessura só); rótulos pequenos em mono. */
+h1, h2 { font-weight: 400; }
+.eyebrow, .rotulo { font-family: var(--font-mono); font-weight: 400 !important; letter-spacing: 0.08em !important; }
 
 /* ── Seções ── */
 section { position: relative; }
 .secao { padding-block: var(--section-y); }
-/* Seções com vídeo de fundo (components/FundoVideo.astro). */
+/* Seções com fundo próprio. */
 .com-fundo { position: relative; isolation: isolate; }
 .secao.com-linha::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
@@ -93,9 +92,9 @@ section { position: relative; }
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-3);
   min-height: 48px;
   padding: 0.8rem 1.6rem;
-  border-radius: var(--r-pill);
-  font-weight: 600; font-size: var(--fs-sm);
-  letter-spacing: 0.04em; text-transform: uppercase;
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-xs);
+  letter-spacing: 0.06em; text-transform: uppercase;
   text-decoration: none;
   transition: transform var(--t-fast) ease-out, background var(--t-fast), color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
 }
@@ -104,7 +103,7 @@ section { position: relative; }
 .btn-contorno { border: 1px solid var(--border); background: transparent; }
 /* Hover só onde há mouse: no toque o estado ficaria preso depois do toque. */
 @media (hover: hover) {
-  .btn-claro:hover { transform: scale(1.03); box-shadow: 0 8px 32px rgba(236, 231, 225, 0.15); }
+  .btn-claro:hover { background: transparent; color: var(--text); }
   .btn-contorno:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
 }
 /* Resposta imediata ao pressionar, com mouse ou toque. */

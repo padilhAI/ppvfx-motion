@@ -8,8 +8,9 @@ export const contato = {
   cidade: 'Belém · PA',
   whatsapp: '5591991755068',
   linkedin: 'https://www.linkedin.com/in/paulopadilhai/',
-  // Só aparece na página de dev, a pedido do responsável (04/12/2026).
+  // Público em todo o site desde 20/12/2026, com aprovação do responsável (antes só na página de dev).
   email: 'contato.pdlh@gmail.com',
+  behance: 'https://www.behance.net/padilhap71383f',
   instagram: 'https://www.instagram.com/paulopadiilha',
 } as const;
 

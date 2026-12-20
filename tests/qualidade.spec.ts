@@ -96,9 +96,13 @@ test('links externos abrem em nova aba com noopener e só para destinos previsto
     as.map((a) => ({ host: new URL((a as HTMLAnchorElement).href).host, rel: a.getAttribute('rel') ?? '', alvo: a.getAttribute('target') })),
   );
   for (const h of hosts) {
-    expect(['wa.me', 'www.instagram.com', 'www.youtube.com']).toContain(h.host);
+    expect(['wa.me', 'www.instagram.com', 'www.youtube.com', 'www.behance.net']).toContain(h.host);
     expect(h.alvo).toBe('_blank');
     expect(h.rel).toContain('noopener');
   }
-  await expect(page.locator('a[href*="behance.net"], a[href="https://www.youtube.com"]')).toHaveCount(0);
+  await expect(page.locator('a[href="https://www.youtube.com"]')).toHaveCount(0);
+  // Behance só para o perfil atual do portfólio (liberado em 20/12/2026).
+  for (const href of await page.locator('a[href*="behance.net"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
+    expect(href).toBe('https://www.behance.net/padilhap71383f');
+  }
 });
