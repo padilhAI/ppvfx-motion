@@ -23,6 +23,7 @@ const MOTOR = `${GITHUB}/padcut-core`;
 const SITE = `${GITHUB}/ppvfx-motion`;
 const estudo = url(en ? 'en/pad-cut-ai/' : 'pad-cut-ai/');
 const portfolio = url(en ? 'en/' : '/');
+const roadmap = url(en ? 'en/roadmap/' : 'roadmap/');
 
 interface Projeto { nome: string; tipo: string; texto: string; pilha: string[]; interno?: { href: string; rotulo: string }; codigo?: string; }
 
@@ -69,7 +70,7 @@ const t = en
         { datas: 'Apr 2026 – Present', empresa: 'PP VFX', cargo: 'Independent Software Developer', texto: 'Pad Cut AI, padcut-core, a Premiere Pro extension and a prompt-to-video pipeline in Remotion.' },
         { datas: '2020 – 2025', empresa: 'Video editing and motion design', cargo: 'TV RBA / BAND · Front Saúde · Municipal Government of Ananindeua · Global Prime Solutions', texto: 'Broadcast, agency, public sector and corporate video, from filming to finishing.' },
       ],
-      portfolio: 'Video and motion portfolio',
+      portfolio: 'Video and motion portfolio', roadmap: 'My roadmap, step by step',
       fechoTitulo: 'Open to remote roles with international teams.',
       fechoTexto: 'Based in Belém, Brazil (UTC−3). Advanced English (C1).',
     }
@@ -115,7 +116,7 @@ const t = en
         { datas: 'abr. 2026 – hoje', empresa: 'PP VFX', cargo: 'Desenvolvedor de Software Independente', texto: 'Pad Cut AI, padcut-core, uma extensão do Premiere Pro e um pipeline de texto para vídeo em Remotion.' },
         { datas: '2020 – 2025', empresa: 'Edição de vídeo e motion design', cargo: 'TV RBA / BAND · Front Saúde · Prefeitura de Ananindeua · Global Prime Solutions', texto: 'Vídeo para TV, agência, setor público e empresas, da captação à finalização.' },
       ],
-      portfolio: 'Portfólio de vídeo e motion',
+      portfolio: 'Portfólio de vídeo e motion', roadmap: 'Meu roadmap, etapa por etapa',
       fechoTitulo: 'Aberto a vagas remotas em times internacionais.',
       fechoTexto: 'Belém, Brasil (UTC−3). Inglês avançado (C1).',
     };
@@ -192,6 +193,7 @@ const t = en
           </li>
         ))}
       </ol>
+      <a class="projeto-link" href={roadmap}>{t.roadmap} <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
