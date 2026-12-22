@@ -13,6 +13,9 @@ export async function youtubeSimulado(alvo: Page | BrowserContext) {
   );
 }
 
+/** Verdadeiro para recurso de outro servidor. blob: do próprio site tem a origem do site. */
+export const deTerceiros = (endereco: string) => new URL(endereco).origin !== 'http://127.0.0.1:4329';
+
 /** Coleta violações de CSP e erros de execução da página. */
 export function vigiarErros(page: Page) {
   const erros: string[] = [];

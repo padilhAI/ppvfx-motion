@@ -1,6 +1,6 @@
 ---
 // Vídeo hospedado no próprio site, dentro da moldura de celular ou notebook.
-// Sem JS: <video> com controles nativos. Com JS: toca mudo em loop só enquanto
+// Sem JS: <video> com controles nativos, dentro do <noscript>. Com JS: toca mudo em loop só enquanto
 // está na tela, com um botão de pausar/reproduzir. Quem prefere menos movimento
 // começa com o vídeo parado.
 import { getImage } from 'astro:assets';
@@ -38,9 +38,23 @@ const rotulos = {
         loop
         playsinline
         preload="none"
-        controls
         aria-label={titulo}
       ></video>
+      <noscript>
+        <video
+          class="sem-js"
+          src={url(`videos/${arquivo}`)}
+          poster={poster.src}
+          width={vertical ? 720 : 1920}
+          height={vertical ? 1280 : 1080}
+          muted
+          loop
+          playsinline
+          preload="none"
+          controls
+          aria-label={titulo}
+        ></video>
+      </noscript>
       <button type="button" class="alternar" data-alternar hidden data-tocar={rotulos.tocar} data-pausar={rotulos.pausar} aria-label={rotulos.tocar}>
         <span class="ic-play" aria-hidden="true"><Icone nome="play" /></span>
         <span class="ic-pausa" aria-hidden="true"><Icone nome="pausa" /></span>
@@ -55,7 +69,6 @@ const rotulos = {
   for (const caixa of document.querySelectorAll<HTMLElement>('[data-video-ia]')) {
     const video = caixa.querySelector('video')!;
     const botao = caixa.querySelector<HTMLButtonElement>('[data-alternar]')!;
-    video.controls = false;
     botao.hidden = false;
 
     let pausadoPeloUsuario = reduzido.matches;
@@ -128,6 +141,7 @@ const rotulos = {
   .tela.v { aspect-ratio: 9 / 16; }
   .tela.h { aspect-ratio: 16 / 9; }
   video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sem-js { position: absolute; inset: 0; z-index: 3; }
 
   /* Parado: botão grande no centro. Tocando: botão discreto no canto. */
   .alternar { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; background: transparent; border: 0; cursor: pointer; }
