@@ -1,0 +1,157 @@
+---
+// Roadmap nas duas línguas (/roadmap/ e /en/roadmap/). Etapas e situações aprovadas pelo responsável em 22/12/2026.
+// Só marcar uma etapa como "feito" quando houver prova pública ou confirmação dele.
+import { url } from '../lib/url';
+
+interface Props { idioma?: 'pt' | 'en'; }
+const { idioma = 'pt' } = Astro.props;
+const en = idioma === 'en';
+
+const GITHUB = 'https://github.com/padilhAI';
+type Situacao = 'feito' | 'andamento' | 'depois';
+interface Etapa { situacao: Situacao; nome: string; resumo: string; itens: string[]; provas: { rotulo: string; href: string }[]; passou: string; }
+
+const repo = (nome: string) => ({ rotulo: nome, href: `${GITHUB}/${nome}` });
+const provas = [
+  [{ rotulo: en ? 'Video portfolio' : 'Portfólio de vídeo', href: url(en ? 'en/' : '/') }],
+  [repo('pinterest-motion-style')],
+  [{ rotulo: 'Pad Cut AI', href: url(en ? 'en/pad-cut-ai/' : 'pad-cut-ai/') }, repo('editor-amarelo'), repo('busca-transcricoes')],
+  [repo('padcut-core'), repo('agent-eval')],
+  [{ rotulo: 'treino-de-codigo', href: `${GITHUB}/skills/tree/main/treino-de-codigo` }],
+  [],
+];
+
+const t = en
+  ? {
+      sobrancelha: 'Roadmap', h1: 'From video editor to building my own tools.',
+      lead: 'I was already an editor. Then I started building what I edit with, with help from coding agents. This is the path: what I already do, what I’m working on and what comes next.',
+      situacoes: { feito: 'Already doing', andamento: 'In progress', depois: 'Next' },
+      etapa: 'Step', entra: 'What it covers', prova: 'Proof', semProva: 'Nothing yet. It comes when the step starts.', passou: 'How I know I’m there',
+      destinoTitulo: 'Where I’m going', destino: 'Working as a Video Editor & Motion Designer, building the tools I edit with. I’m open to Creative Technologist roles, which combine creative work and code.',
+      atualizado: 'Updated December 22, 2026.', dev: 'See the projects',
+      etapas: [
+        { situacao: 'feito', nome: 'Editing and motion', resumo: 'The base of everything: telling a story well on video.', itens: ['Talking-head cuts for Reels, TikTok and Shorts', 'Long-form video, after movies and stories', 'Motion in After Effects and 3D parallax'], passou: 'Someone else watches to the end and gets the idea without an explanation.' },
+        { situacao: 'feito', nome: 'AI in visual work', resumo: 'AI as one more creative tool, used with direction and judgment.', itens: ['Images and video generated from references', 'Cutouts, rotoscoping and depth maps made on my own Mac', 'A frame-by-frame check before delivery'], passou: 'The final piece looks directed, not random.' },
+        { situacao: 'feito', nome: 'My own video tools', resumo: 'Turning repeated work into tools, with coding agents.', itens: ['Pad Cut AI: a clipping app for macOS and Windows', 'Editor Amarelo: from raw footage to a checked reel', 'A search that finds a moment by its idea, not only by its words'], passou: 'The tool solves real work, more than once.' },
+        { situacao: 'andamento', nome: 'Public proof', resumo: 'Showing that it works, with numbers and with what happens when it fails.', itens: ['Done: a before-and-after demo in padcut-core', 'Done: scored agent tests in agent-eval', 'To do: one full recorded case, from raw footage to final piece, with time and cost'], passou: 'Someone who has never talked to me understands the result in 2 minutes.' },
+        { situacao: 'andamento', nome: 'Reading and maintaining the code', resumo: 'Agents help write it. I need to be able to explain it and fix it.', itens: ['Done: a daily code-reading practice, set up as a skill', 'To do: explain every part of Editor Amarelo on my own', 'To do: make small fixes by hand and run the tests'], passou: 'I can explain a change and fix a small bug without the agent.' },
+        { situacao: 'depois', nome: 'Video workflows in ComfyUI', resumo: 'Building video generation in blocks, so it can be repeated with control.', itens: ['Understand the blocks and build a simple workflow', 'Keep character and style consistent between scenes', 'Connect the workflow to the tools I already have'], passou: 'I can remake a scene with another character without starting from zero.' },
+      ] as Omit<Etapa, 'provas'>[],
+    }
+  : {
+      sobrancelha: 'Roadmap', h1: 'De editor de vídeo a criador das próprias ferramentas.',
+      lead: 'Eu já editava. Depois comecei a construir o que uso para editar, com ajuda de agentes de código. Este é o caminho: o que já faço, o que está em andamento e o que vem depois.',
+      situacoes: { feito: 'Já faço', andamento: 'Em andamento', depois: 'Depois' },
+      etapa: 'Etapa', entra: 'O que entra', prova: 'Prova', semProva: 'Ainda não tem. Vem quando a etapa começar.', passou: 'Como sei que passei',
+      destinoTitulo: 'Aonde quero chegar', destino: 'Trabalhar como Editor de Vídeo e Motion Designer, criando as ferramentas que uso para editar. Também me interessam vagas de Creative Technologist, que juntam criação e código.',
+      atualizado: 'Atualizado em 22 de dezembro de 2026.', dev: 'Ver os projetos',
+      etapas: [
+        { situacao: 'feito', nome: 'Edição e motion', resumo: 'A base de tudo: contar bem uma história em vídeo.', itens: ['Cortes de fala para Reels, TikTok e Shorts', 'Vídeo longo, after movie e stories', 'Motion em After Effects e paralaxe 3D'], passou: 'Outra pessoa assiste até o fim e entende a ideia sem explicação.' },
+        { situacao: 'feito', nome: 'IA no trabalho visual', resumo: 'Usar IA como mais uma ferramenta de criação, com direção e critério.', itens: ['Imagem e vídeo gerados a partir de referência', 'Recorte, rotoscopia e profundidade feitos no próprio Mac', 'Conferência quadro a quadro antes de entregar'], passou: 'A peça final parece dirigida por alguém, não sorteada.' },
+        { situacao: 'feito', nome: 'Ferramentas próprias para vídeo', resumo: 'Transformar o trabalho repetido em ferramenta, com agentes de código.', itens: ['Pad Cut AI: aplicativo de cortes para Mac e Windows', 'Editor Amarelo: do vídeo bruto ao Reel conferido', 'Busca que acha o trecho pela ideia, não só pela palavra'], passou: 'A ferramenta resolve um trabalho de verdade, mais de uma vez.' },
+        { situacao: 'andamento', nome: 'Prova pública', resumo: 'Mostrar que funciona, com número e com o que acontece quando falha.', itens: ['Feito: demonstração com antes e depois no padcut-core', 'Feito: teste de agente com nota, no agent-eval', 'Falta: um caso completo gravado, do bruto à peça final, com tempo e custo'], passou: 'Quem nunca falou comigo entende o resultado em 2 minutos.' },
+        { situacao: 'andamento', nome: 'Ler e manter o código', resumo: 'Os agentes ajudam a escrever; eu preciso saber explicar e corrigir.', itens: ['Feito: treino diário de leitura de código montado como skill', 'Falta: explicar sozinho cada parte do Editor Amarelo', 'Falta: fazer pequenas correções à mão e rodar os testes'], passou: 'Explico uma mudança e conserto um defeito pequeno sem o agente.' },
+        { situacao: 'depois', nome: 'Fluxos de vídeo com ComfyUI', resumo: 'Montar geração de vídeo em blocos, para repetir com controle.', itens: ['Entender os blocos e montar um fluxo simples', 'Manter personagem e estilo entre as cenas', 'Ligar o fluxo às ferramentas que já existem'], passou: 'Refaço a mesma cena com outro personagem sem recomeçar do zero.' },
+      ] as Omit<Etapa, 'provas'>[],
+    };
+const etapas: Etapa[] = t.etapas.map((e, i) => ({ ...e, provas: provas[i] }));
+const ordem: Situacao[] = ['feito', 'andamento', 'depois'];
+---
+<article class="container roadmap">
+  <header>
+    <p class="sobrancelha">{t.sobrancelha}</p>
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    <ul class="legenda" role="list">
+      {ordem.map((s) => <li class={`selo ${s}`}>{t.situacoes[s]}: {etapas.filter((e) => e.situacao === s).length}</li>)}
+    </ul>
+  </header>
+
+  <ol class="etapas" role="list">
+    {etapas.map((e, i) => (
+      <li class={`etapa ${e.situacao}`}>
+        <span class="marco" aria-hidden="true">{i + 1}</span>
+        <details open={e.situacao === 'andamento'}>
+          <summary>
+            <span class="linha"><span class="num">{t.etapa} {i + 1}</span><span class={`selo ${e.situacao}`}>{t.situacoes[e.situacao]}</span></span>
+            <h2>{e.nome}</h2>
+            <span class="resumo">{e.resumo}</span>
+          </summary>
+          <div class="corpo">
+            <div>
+              <h3>{t.entra}</h3>
+              <ul class="itens">{e.itens.map((x) => <li>{x}</li>)}</ul>
+            </div>
+            <div>
+              <h3>{t.prova}</h3>
+              {e.provas.length ? (
+                <ul class="provas" role="list">
+                  {e.provas.map((p) => <li><a href={p.href} {...(p.href.startsWith('https:') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{p.rotulo}</a></li>)}
+                </ul>
+              ) : <p>{t.semProva}</p>}
+              <h3>{t.passou}</h3>
+              <p>{e.passou}</p>
+            </div>
+          </div>
+        </details>
+      </li>
+    ))}
+  </ol>
+
+  <section class="destino" aria-labelledby="destino-titulo">
+    <h2 id="destino-titulo">{t.destinoTitulo}</h2>
+    <p>{t.destino}</p>
+    <a class="btn btn-claro" href={url(en ? 'en/dev/#projects' : 'dev/#projects')}>{t.dev} <span aria-hidden="true">→</span></a>
+  </section>
+  <p class="atualizado">{t.atualizado}</p>
+</article>
+
+<style>
+  .roadmap { max-width: 980px; padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 6vw, 5rem); }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.005em; line-height: 1.08; hyphens: manual; }
+  h1 { font-size: clamp(1.9rem, 0.9rem + 5vw, 3.75rem); max-width: 24ch; }
+  h3 { font-size: var(--fs-md); font-weight: 700; margin-bottom: var(--s-2); }
+  .sobrancelha { color: var(--from); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.14em; font-weight: 600; margin-bottom: var(--s-4); }
+  .lead { color: var(--muted); font-size: var(--fs-lg); max-width: 62ch; margin-top: var(--s-5); }
+
+  /* Situação: cor sempre acompanhada do texto. */
+  .feito { --cor: var(--ok); }
+  .andamento { --cor: #e6b567; }
+  .depois { --cor: var(--muted); }
+  .legenda { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-6); }
+  .selo { display: inline-block; padding: 3px 12px; border: 1px solid var(--cor); border-radius: var(--r-pill); color: var(--cor); font-size: var(--fs-sm); font-weight: 600; line-height: 1.5; }
+
+  .etapas { margin-top: var(--s-7); }
+  .etapa { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: var(--s-5); padding-bottom: var(--s-5); }
+  .etapa:not(:last-child)::before { content: ''; position: absolute; left: 25px; top: 76px; bottom: -12px; width: 2px; background: var(--cor); opacity: 0.7; }
+  .etapa.depois::before { opacity: 0.4; }
+  .marco { width: 52px; height: 52px; margin-top: var(--s-4); display: grid; place-items: center; border: 2px solid var(--cor); border-radius: 50%; color: var(--cor); font-family: var(--font-display); font-size: 1.6rem; line-height: 1; }
+  .etapa.feito .marco { background: var(--cor); color: var(--bg); }
+
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); }
+  summary { display: block; position: relative; cursor: pointer; padding: var(--s-5) 3.5rem var(--s-5) var(--s-5); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; position: absolute; right: 1.6rem; top: 2.1rem; width: 10px; height: 10px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--t-fast); }
+  details[open] summary::after { transform: rotate(225deg); }
+  .linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+  .num { color: var(--muted); font-size: var(--fs-sm); font-weight: 600; }
+  summary h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); margin-block: var(--s-3) var(--s-2); }
+  .resumo { display: block; color: var(--muted); }
+  .corpo { display: grid; gap: var(--s-5); padding: var(--s-5); border-top: 1px solid var(--border); }
+  .corpo p, .itens { color: var(--muted); }
+  .itens { padding-left: 1.2rem; display: grid; gap: var(--s-2); }
+  .provas { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+  .provas a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 4px; }
+  .provas + h3, .corpo p + h3 { margin-top: var(--s-4); }
+
+  .destino { margin-top: var(--s-6); padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid var(--from); border-radius: var(--r-lg); }
+  .destino h2 { font-size: clamp(1.6rem, 1.15rem + 2vw, 2.4rem); }
+  .destino p { color: var(--muted); font-size: var(--fs-lg); max-width: 60ch; margin-block: var(--s-3) var(--s-5); }
+  .atualizado { color: var(--muted); font-size: var(--fs-sm); margin-top: var(--s-5); }
+
+  @media (min-width: 760px) { .corpo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); } }
+  @media (max-width: 560px) {
+    .etapa { grid-template-columns: minmax(0, 1fr); }
+    .etapa::before, .marco { display: none !important; }
+  }
+</style>

@@ -11,7 +11,7 @@ const projetos = JSON.parse(await readFile(new URL('../src/content/projetos.json
 const slugs = new Set(projetos.map((p) => p.slug));
 
 // Lista de publicação: páginas exatas + recursos gerados pelo Astro em _astro/.
-const PAGINAS = new Set(['index.html', '404.html', 'privacidade/index.html', 'pad-cut-ai/index.html', 'dev/index.html', 'en/index.html', 'en/privacy/index.html', 'en/pad-cut-ai/index.html', 'en/dev/index.html', ...[...slugs].map((s) => `en/work/${s}/index.html`), ...[...slugs].map((s) => `projetos/${s}/index.html`)]);
+const PAGINAS = new Set(['index.html', '404.html', 'privacidade/index.html', 'pad-cut-ai/index.html', 'dev/index.html', 'roadmap/index.html', 'en/index.html', 'en/privacy/index.html', 'en/pad-cut-ai/index.html', 'en/dev/index.html', 'en/roadmap/index.html', ...[...slugs].map((s) => `en/work/${s}/index.html`), ...[...slugs].map((s) => `projetos/${s}/index.html`)]);
 const AVULSOS = new Set(['robots.txt', 'sitemap.xml', 'favicon.svg', 'og.png', 'og-en.png', 'og-dev.png', 'og-dev-en.png', 'og-pad-cut-ai.png', 'og-pad-cut-ai-en.png']);
 const RECURSO = /^_astro\/[A-Za-z0-9_.-]+\.(?:css|js|avif|webp|jpg|jpeg|png|svg|woff2|woff)$/;
 // Vídeos da seção de IA: nomes fixos, H.264 com faststart, até 8 MB cada.

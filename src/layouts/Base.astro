@@ -31,8 +31,8 @@ interface Props {
 }
 const { titulo, descricao, caminho, indexar = true, idioma = 'pt', mensagemWhatsApp, imagemSocial: propria } = Astro.props;
 const en = idioma === 'en';
-const ptPath = en ? (caminho === 'en/' ? '/' : caminho?.replace(/^en\/work\//, 'projetos/').replace(/^en\/privacy\//, 'privacidade/').replace(/^en\/pad-cut-ai\//, 'pad-cut-ai/').replace(/^en\/dev\//, 'dev/')) : caminho;
-const enPath = ptPath === '/' ? 'en/' : ptPath?.replace(/^projetos\//, 'en/work/').replace(/^privacidade\//, 'en/privacy/').replace(/^pad-cut-ai\//, 'en/pad-cut-ai/').replace(/^dev\//, 'en/dev/');
+const ptPath = en ? (caminho === 'en/' ? '/' : caminho?.replace(/^en\/work\//, 'projetos/').replace(/^en\/privacy\//, 'privacidade/').replace(/^en\/pad-cut-ai\//, 'pad-cut-ai/').replace(/^en\/dev\//, 'dev/').replace(/^en\/roadmap\//, 'roadmap/')) : caminho;
+const enPath = ptPath === '/' ? 'en/' : ptPath?.replace(/^projetos\//, 'en/work/').replace(/^privacidade\//, 'en/privacy/').replace(/^pad-cut-ai\//, 'en/pad-cut-ai/').replace(/^dev\//, 'en/dev/').replace(/^roadmap\//, 'en/roadmap/');
 const alternativo = (en ? ptPath : enPath) ?? (en ? '/' : 'en/');
 const canonico = caminho !== undefined ? new URL(url(caminho), Astro.site).href : undefined;
 const imagemSocial = new URL(url(propria?.arquivo ?? (en ? 'og-en.png' : 'og.png')), Astro.site).href;
