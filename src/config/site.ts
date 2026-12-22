@@ -11,7 +11,7 @@ export const contato = {
   // Público em todo o site desde 20/12/2026, com aprovação do responsável (antes só na página de dev).
   email: 'contato.pdlh@gmail.com',
   behance: 'https://www.behance.net/padilhap71383f',
-  instagram: 'https://www.instagram.com/paulopadiilha',
+  instagram: 'https://www.instagram.com/xurrakito1',
 } as const;
 
 // Afirmações herdadas do site anterior. Não aumentar sem comprovação (ver README).

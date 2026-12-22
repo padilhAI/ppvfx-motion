@@ -15,6 +15,7 @@ import capaRoi from '../assets/ia/capa-roi-makers-fernando-miranda.jpg';
 import capaPitch from '../assets/ia/capa-pitch-ia-aplicada-aos-negocios.jpg';
 import capaGrowth from '../assets/ia/capa-aftermovie-treinamento-growth.jpg';
 import capaWise from '../assets/ia/capa-wise-cartao.jpg';
+import capaRevolut from '../assets/ia/capa-revolut-cartao.jpg';
 
 const reelGrowth = 'https://www.instagram.com/reel/DgFtKpYh3ec/';
 
@@ -41,6 +42,9 @@ const t = en
       roi: 'ROI Makers · Fernando Miranda in Belém',
       tecnica: ['9:16 stories', '3D parallax with AI', 'Motion design'],
       tecnicaH: ['16:9', '3D parallax with AI', 'Motion design'],
+      revolutSelo: 'Unofficial concept', revolutTitulo: 'Revolut — São Paulo to Lisbon',
+      revolutTexto: 'A 3D motion study for the Revolut card: the cards fan out, a phone sends €100 from São Paulo to Lisbon and the brand closes the film. Built from the Cartão LABS template (99phx), which provides the camera, scenes and sound; I changed the brand, the card finishes and the ending. Not affiliated with Revolut.',
+      revolut: 'Revolut card · São Paulo to Lisbon (unofficial concept)',
       wiseSelo: 'Unofficial concept', wiseTitulo: 'Wise — São Paulo to Lisbon',
       wiseTexto: 'A 3D motion study for the Wise card: the cards fan out, a phone sends €10 from São Paulo to Lisbon and the brand closes the film. Built from the Cartão LABS template (99phx); I adapted the cards, app screens and logo to the Wise brand. Not affiliated with Wise.',
       wise: 'Wise card · São Paulo to Lisbon (unofficial concept)',
@@ -64,6 +68,9 @@ const t = en
       roi: 'ROI Makers · Fernando Miranda em Belém',
       tecnica: ['Stories 9:16', 'Paralaxe 3D com IA', 'Motion design'],
       tecnicaH: ['16:9', 'Paralaxe 3D com IA', 'Motion design'],
+      revolutSelo: 'Conceito não oficial', revolutTitulo: 'Revolut — De São Paulo a Lisboa',
+      revolutTexto: 'Estudo de motion 3D para o cartão da Revolut: os cartões se abrem, um celular envia €100 de São Paulo para Lisboa e a marca fecha o filme. Feito a partir do template Cartão LABS (99phx), de onde vêm câmera, cenas e som; troquei a marca, o acabamento dos cartões e o final. Sem vínculo com a Revolut.',
+      revolut: 'Cartão Revolut · De São Paulo a Lisboa (conceito não oficial)',
       wiseSelo: 'Conceito não oficial', wiseTitulo: 'Wise — De São Paulo a Lisboa',
       wiseTexto: 'Estudo de motion 3D para o cartão da Wise: os cartões se abrem, um celular envia €10 de São Paulo para Lisboa e a marca fecha o filme. Feito a partir do template Cartão LABS (99phx); adaptei cartões, telas do app e logo para a marca Wise. Sem vínculo com a Wise.',
       wise: 'Cartão Wise · De São Paulo a Lisboa (conceito não oficial)',
@@ -110,6 +117,16 @@ const t = en
     <VideoIA arquivo="pitch-ia-aplicada-aos-negocios.mp4" capa={capaPitch} titulo={t.pitch} formato="horizontal" idioma={idioma} />
   </article>
 
+  <!-- REVOLUT: estudo de motion 3D do cartão (conceito não oficial), incluído em 21/12/2026 a pedido do responsável -->
+  <article class="vitrine pitch rv" aria-labelledby="ia-revolut">
+    <div class="texto">
+      <p class="selo">{t.revolutSelo}</p>
+      <h3 id="ia-revolut">{t.revolutTitulo}</h3>
+      <p>{t.revolutTexto}</p>
+      <ul class="chips" role="list">{t.tecnicaWise.map((c) => <li>{c}</li>)}</ul>
+    </div>
+    <VideoIA arquivo="revolut-cartao-sao-paulo-lisboa.mp4" capa={capaRevolut} titulo={t.revolut} formato="horizontal" idioma={idioma} />
+  </article>
 
   <!-- WISE: estudo de motion 3D do cartão (conceito não oficial), incluído em 20/12/2026 a pedido do responsável -->
   <article class="vitrine pitch rv" aria-labelledby="ia-wise">
