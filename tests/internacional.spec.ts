@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { PROJETOS, LARGURAS, rolarTudo, youtubeSimulado, vigiarErros } from './apoio';
+import { deTerceiros, PROJETOS, LARGURAS, rolarTudo, youtubeSimulado, vigiarErros } from './apoio';
 const routes = ['en/', 'en/privacy/', ...PROJETOS.map(p => `en/work/${p.slug}/`)];
 
 test('idiomas: todas as rotas têm troca recíproca, canonical e hreflang', async ({ page, request }) => {
@@ -78,7 +78,7 @@ test.describe('inglês sem JavaScript', () => {
   test.use({javaScriptEnabled:false});
   test('projetos e vídeos continuam acessíveis, sem dependência de terceiros na carga', async ({ page }) => {
     const external:string[]=[];
-    page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1')) external.push(r.url());});
+    page.on('request',r=>{if(deTerceiros(r.url())) external.push(r.url());});
     await page.goto('en/');
     await rolarTudo(page);
     await expect(page.locator('[data-video]')).toHaveCount(7);

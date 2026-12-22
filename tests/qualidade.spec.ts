@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { PROJETOS, rolarTudo, vigiarErros, youtubeSimulado } from './apoio';
+import { deTerceiros, PROJETOS, rolarTudo, vigiarErros, youtubeSimulado } from './apoio';
 
 const PAGINAS = ['./', `projetos/${PROJETOS[0].slug}/`, `projetos/${PROJETOS[5].slug}/`, 'privacidade/', 'nao-existe/'];
 
@@ -82,7 +82,7 @@ test('SEO: títulos, descrição, canonical, imagem social, sitemap e robots', a
 
 test('imagens com dimensões explícitas e sem recursos de terceiros na carga', async ({ page }) => {
   const externos: string[] = [];
-  page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1')) externos.push(r.url()); });
+  page.on('request', (r) => { if (deTerceiros(r.url())) externos.push(r.url()); });
   await page.goto('./');
   await rolarTudo(page);
   const semDimensao = await page.locator('img').evaluateAll((imgs) => imgs.filter((i) => !i.getAttribute('width') || !i.getAttribute('height')).length);

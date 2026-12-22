@@ -22,7 +22,8 @@ export default defineConfig({
       styleDirective: { resources: ["'self'"] },
       directives: [
         "default-src 'self'",
-        "img-src 'self' data:",
+        // blob: só em imagem: o WebKit desenha assim os ícones dos controles nativos de <video>.
+        "img-src 'self' data: blob:",
         "font-src 'self'",
         // Vídeos da seção de IA ficam no próprio site (public/videos).
         "media-src 'self'",
