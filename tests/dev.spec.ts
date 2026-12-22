@@ -15,19 +15,19 @@ const HOSTS = ['github.com', 'www.linkedin.com', 'wa.me', 'www.instagram.com', '
 const PAGINAS = [
   {
     rota: 'en/dev/', lang: 'en', trocar: 'Ver em português', voltar: 'View in English',
-    titulo: 'Paulo Padilha: AI automation developer', h1: 'I automate video production with code and AI agents.',
+    titulo: 'Paulo Padilha: the video tools I build', h1: 'I build the tools I edit with.',
     secoes: ['In numbers', 'What I’m looking for', 'Projects', 'How I build', 'Experience', 'Open to remote roles with international teams.'],
     numeros: ['500+', '26', '849K', '472K'], verCodigo: 'View code on GitHub', privado: 'Private code',
-    estudo: 'Read the case study', rotaEstudo: /\/ppvfx-motion\/en\/pad-cut-ai\/$/, ingles: 'Advanced English (C1)', whatsapp: 'developer page',
-    og: 'og-dev-en.png', ogAlt: 'Paulo Padilha, AI automation developer',
+    estudo: 'Read the case study', rotaEstudo: /\/ppvfx-motion\/en\/pad-cut-ai\/$/, ingles: 'Advanced English (C1)', whatsapp: 'projects page',
+    og: 'og-dev-en.png', ogAlt: 'Paulo Padilha, Video Editor & Motion Designer. I build the tools I edit with.',
   },
   {
     rota: 'dev/', lang: 'pt-BR', trocar: 'View in English', voltar: 'Ver em português',
-    titulo: 'Paulo Padilha: desenvolvedor de automação com IA', h1: 'Automatizo produção de vídeo com código e agentes de IA.',
+    titulo: 'Paulo Padilha: as ferramentas de vídeo que eu crio', h1: 'Crio as ferramentas que uso para editar.',
     secoes: ['Em números', 'O que eu procuro', 'Projetos', 'Como eu construo', 'Experiência', 'Aberto a vagas remotas em times internacionais.'],
     numeros: ['500+', '26', '849 mil', '472 mil'], verCodigo: 'Ver o código no GitHub', privado: 'Código privado',
-    estudo: 'Ler o estudo de caso', rotaEstudo: /\/ppvfx-motion\/pad-cut-ai\/$/, ingles: 'Inglês avançado (C1)', whatsapp: 'página de dev',
-    og: 'og-dev.png', ogAlt: 'Paulo Padilha, desenvolvedor de automação com IA',
+    estudo: 'Ler o estudo de caso', rotaEstudo: /\/ppvfx-motion\/pad-cut-ai\/$/, ingles: 'Inglês avançado (C1)', whatsapp: 'página de projetos',
+    og: 'og-dev.png', ogAlt: 'Paulo Padilha, Editor de Vídeo e Motion Designer. Crio as ferramentas que uso para editar.',
   },
 ];
 
@@ -194,12 +194,12 @@ test('página inicial em inglês e rodapé levam à página de dev', async ({ pa
   await page.locator('#software').getByRole('link', { name: /Developer profile/ }).click();
   await expect(page).toHaveURL(/\/ppvfx-motion\/en\/dev\/$/);
   await page.goto('en/pad-cut-ai/');
-  await page.locator('footer').getByRole('link', { name: 'Developer', exact: true }).click();
+  await page.locator('footer').getByRole('link', { name: 'Projects', exact: true }).click();
   await expect(page).toHaveURL(/\/ppvfx-motion\/en\/dev\/$/);
   await page.goto('./');
-  await page.locator('footer').getByRole('link', { name: 'Dev', exact: true }).click();
+  await page.locator('footer').getByRole('link', { name: 'Projetos', exact: true }).click();
   await expect(page).toHaveURL(/\/ppvfx-motion\/dev\/$/);
-  await expect(page.locator('h1')).toHaveText('Automatizo produção de vídeo com código e agentes de IA.');
+  await expect(page.locator('h1')).toHaveText('Crio as ferramentas que uso para editar.');
 });
 
 test('sitemap lista as duas páginas de dev', async ({ request }) => {
