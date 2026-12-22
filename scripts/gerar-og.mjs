@@ -17,8 +17,8 @@ const grotesk = await fonte('space-grotesk', 'space-grotesk-latin-500-normal.wof
 const IMAGENS = [
   { arquivo: 'og.png', linha1: 'Paulo', linha2: 'Padilha', sub: 'Motion Design &amp; Edição de Vídeo · Belém, PA' },
   { arquivo: 'og-en.png', linha1: 'Paulo', linha2: 'Padilha', sub: 'Video Editor &amp; Motion Designer · Brazil' },
-  { arquivo: 'og-dev.png', etiqueta: 'Desenvolvedor', linha1: 'Paulo', linha2: 'Padilha', sub: 'Automação com IA · Python, FFmpeg, APIs de LLM' },
-  { arquivo: 'og-dev-en.png', etiqueta: 'Developer', linha1: 'Paulo', linha2: 'Padilha', sub: 'AI Automation Developer · Python, FFmpeg, LLM APIs' },
+  { arquivo: 'og-dev.png', etiqueta: 'Editor de Vídeo e Motion Designer', linha1: 'Paulo', linha2: 'Padilha', sub: 'Crio as ferramentas que uso para editar' },
+  { arquivo: 'og-dev-en.png', etiqueta: 'Video Editor &amp; Motion Designer', linha1: 'Paulo', linha2: 'Padilha', sub: 'I build the tools I edit with' },
   { arquivo: 'og-pad-cut-ai.png', etiqueta: 'Estudo de caso', linha1: 'Pad Cut', linha2: 'AI', sub: 'App desktop · Vídeos longos em cortes verticais' },
   { arquivo: 'og-pad-cut-ai-en.png', etiqueta: 'Case study', linha1: 'Pad Cut', linha2: 'AI', sub: 'Desktop app · Long videos into vertical clips' },
 ];
